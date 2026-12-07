@@ -561,7 +561,7 @@ def render_html_shell(title, description, lang, content, site, trans, current_pa
   </script>
 
   <!-- CSS Design System -->
-  <link rel="stylesheet" href="{pfx}css/style.css?v=20261207a">
+  <link rel="stylesheet" href="{pfx}css/style.css?v=20261207b">
 </head>
 <body id="top">
   {header}
@@ -1129,11 +1129,12 @@ def generate_research_page(site, trans, lang):
 
 def generate_certificates_overview_page(site, trans, certificates, lang):
     """Generates the expandable Certificates Overview gallery page (/en/certificates/, /de/certificates/).
-    Adapts cleanly for a single certificate (balanced horizontal card without awkward empty voids)
-    or multiple certificates (responsive 2-3 column gallery grid)."""
+    Adapts cleanly for 1 certificate (balanced horizontal card), 2 certificates (centered 2-column grid),
+    or 3+ certificates (responsive 2-3 column gallery grid)."""
     pfx = get_base_prefix(2)
     c_trans = trans["certificates_page"]
     is_single = len(certificates) == 1
+    is_two = len(certificates) == 2
 
     cards_html = []
     for cert in certificates:
@@ -1146,6 +1147,7 @@ def generate_certificates_overview_page(site, trans, certificates, lang):
         c_badge = cert.get("category_badge", {}).get(lang, "")
         c_len = cert.get("course_length", {}).get(lang, "")
         c_pct = cert.get("completion", "")
+        c_extra_tags = cert.get("card_tags", {}).get(lang, [])
         detail_url = f"{pfx}{lang}/certificates/{c_id}/"
         thumb_url = f"{pfx}{cert['thumbnail']}"
 
@@ -1154,6 +1156,8 @@ def generate_certificates_overview_page(site, trans, certificates, lang):
             meta_pills.append(f'<span class="tag-pill">{c_pct}</span>')
         if c_len:
             meta_pills.append(f'<span class="tag-pill">{c_len}</span>')
+        for tag in c_extra_tags:
+            meta_pills.append(f'<span class="tag-pill">{tag}</span>')
         meta_pills_html = "".join(meta_pills)
 
         card_cls = "cert-card cert-card-single" if is_single else "cert-card"
@@ -1186,7 +1190,12 @@ def generate_certificates_overview_page(site, trans, certificates, lang):
         </article>
         """)
 
-    grid_cls = "certificates-gallery certificates-gallery--single" if is_single else "certificates-gallery"
+    if is_single:
+        grid_cls = "certificates-gallery certificates-gallery--single"
+    elif is_two:
+        grid_cls = "certificates-gallery certificates-gallery--two"
+    else:
+        grid_cls = "certificates-gallery"
     cards_str = "\n".join(cards_html)
 
     content = f"""
@@ -1222,8 +1231,11 @@ def generate_certificates_overview_page(site, trans, certificates, lang):
 
 def generate_certificate_detail_page(site, trans, cert, lang):
     """Generates an individual certificate detail page (/en/certificates/<id>/, /de/certificates/<id>/).
-    Features prominent lightbox-enabled display of the original certificate near the top,
-    concise training metadata & explanation, and a clean 2-column gallery of practical exercises."""
+    Supports:
+    - Prominent lightbox-enabled display of the original certificate near the top (landscape or portrait)
+    - Data-driven training metadata & introductory narrative
+    - Interactive practical exercises gallery (e.g. Simulink Onramp)
+    - Structured curriculum modules grid + secondary official curriculum page + engineering relevance link (e.g. Creo-ibb)."""
     pfx = get_base_prefix(3)
     c_trans = trans["certificates_page"]
     c_id = cert["id"]
@@ -1232,20 +1244,96 @@ def generate_certificate_detail_page(site, trans, cert, lang):
     c_issuer_full = cert["issuer_full"][lang]
     c_recipient = cert["recipient"]
     c_date = cert["completion_date"][lang]
-    c_length = cert["course_length"][lang]
-    c_pct = cert["completion"]
     c_desc = cert["short_desc"][lang]
-    c_badge = cert["category_badge"][lang]
+    c_badge = cert.get("eyebrow", cert["category_badge"])[lang]
+    c_sub = cert.get("subheading", {}).get(lang, "")
     cert_img_url = f"{pfx}{cert['image']}"
+    cert_caption = cert.get("image_caption", {}).get(lang, f"{c_title} · {c_issuer_full} · {c_date}")
     overview_url = f"{pfx}{lang}/certificates/"
 
-    expl = cert.get("training_explanation", {})
-    expl_heading = expl.get("heading", {}).get(lang, "")
-    expl_paras = "".join([f"<p>{p}</p>" for p in expl.get("paragraphs", {}).get(lang, [])])
+    # Header subtitle & optional multi-paragraph introduction
+    intro_list = cert.get("introduction", {}).get(lang, [])
+    if intro_list:
+        lead_html = f'<p class="detail-lead cert-subheading">{c_sub}</p>' if c_sub else ""
+        intro_paras_html = "".join([f"<p>{p}</p>" for p in intro_list])
+        intro_block_html = f'<div class="cert-intro-prose">{intro_paras_html}</div>'
+    else:
+        lead_html = f'<p class="detail-lead" style="max-width: 760px;">{c_desc}</p>'
+        intro_block_html = ""
 
+    # Summary metadata fields (data-driven or legacy defaults)
+    custom_fields = cert.get("summary_fields", {}).get(lang)
+    if custom_fields:
+        meta_items_html = "".join([
+            f"""
+            <div class="cert-meta-item">
+              <span class="cert-meta-label">{item['label']}</span>
+              <span class="cert-meta-val">{item['value']}</span>
+            </div>
+            """
+            for item in custom_fields
+        ])
+    else:
+        c_length = cert.get("course_length", {}).get(lang, "")
+        c_pct = cert.get("completion", "")
+        meta_items_html = f"""
+        <div class="cert-meta-item">
+          <span class="cert-meta-label">{c_trans['issuer_label']}</span>
+          <span class="cert-meta-val">{c_issuer_full}</span>
+        </div>
+        <div class="cert-meta-item">
+          <span class="cert-meta-label">{c_trans['recipient_label']}</span>
+          <span class="cert-meta-val">{c_recipient}</span>
+        </div>
+        <div class="cert-meta-item">
+          <span class="cert-meta-label">{c_trans['date_label']}</span>
+          <span class="cert-meta-val">{c_date}</span>
+        </div>
+        <div class="cert-meta-item">
+          <span class="cert-meta-label">{c_trans['length_label']}</span>
+          <span class="cert-meta-val">{c_length}</span>
+        </div>
+        <div class="cert-meta-item">
+          <span class="cert-meta-label">{c_trans['completion_label']}</span>
+          <span class="cert-meta-val">{c_pct}</span>
+        </div>
+        """
+
+    # Right column secondary box: either training_explanation (Simulink) or experience_connection (Creo)
+    right_secondary_html = ""
+    expl = cert.get("training_explanation", {})
+    exp_conn = cert.get("experience_connection", {})
+    if expl:
+        expl_heading = expl.get("heading", {}).get(lang, "")
+        expl_paras = "".join([f"<p>{p}</p>" for p in expl.get("paragraphs", {}).get(lang, [])])
+        right_secondary_html = f"""
+        <div class="cert-about-box">
+          <h2 class="cert-about-title">{expl_heading}</h2>
+          <div class="cert-about-prose">
+            {expl_paras}
+          </div>
+        </div>
+        """
+    elif exp_conn:
+        conn_heading = exp_conn["heading"][lang]
+        conn_para = exp_conn["paragraph"][lang]
+        conn_lbl = exp_conn["link_label"][lang]
+        conn_proj = exp_conn["project_id"]
+        right_secondary_html = f"""
+        <div class="cert-about-box">
+          <h2 class="cert-about-title">{conn_heading}</h2>
+          <div class="cert-about-prose">
+            <p>{conn_para}</p>
+          </div>
+          <div style="margin-top: 1rem;">
+            <a href="{pfx}{lang}/projects/{conn_proj}/" class="about-milestone-link">{conn_lbl} →</a>
+          </div>
+        </div>
+        """
+
+    # Practical exercises section (e.g. Simulink Onramp)
     ex_sec = cert.get("exercises_section", {})
     exercises = cert.get("exercises", [])
-
     exercises_cards_html = []
     for ex in exercises:
         ex_img_url = f"{pfx}{ex['image']}"
@@ -1304,6 +1392,74 @@ def generate_certificate_detail_page(site, trans, cert, lang):
         </section>
         """
 
+    # Six official curriculum modules section (e.g. Creo-ibb)
+    mod_sec = cert.get("modules_section", {})
+    modules = cert.get("modules", [])
+    modules_html = ""
+    if modules:
+        mod_cards = []
+        mod_word = "Module" if lang == "en" else "Modul"
+        for m in modules:
+            bullets_li = "".join([f"<li>{b}</li>" for b in m["bullets"][lang]])
+            mod_cards.append(f"""
+            <article class="cert-module-card">
+              <div class="cert-module-header">
+                <span class="cert-module-badge">{mod_word} {m['num']}</span>
+                <span class="cert-module-units">{m['units']}</span>
+              </div>
+              <h3 class="cert-module-title">{m['title'][lang]}</h3>
+              <ul class="cert-module-bullets">
+                {bullets_li}
+              </ul>
+            </article>
+            """)
+        modules_html = f"""
+        <section class="section cert-modules-section" id="curriculum">
+          <div class="container">
+            <div class="section-header" style="margin-bottom: 2.25rem; text-align: left; max-width: 780px;">
+              <span class="section-badge">{mod_sec['badge'][lang]}</span>
+              <h2>{mod_sec['heading'][lang]}</h2>
+            </div>
+
+            <div class="cert-modules-grid">
+              {"".join(mod_cards)}
+            </div>
+          </div>
+        </section>
+        """
+
+    # Secondary official certificate page (e.g. Creo Page 2 curriculum document)
+    sec_doc = cert.get("secondary_certificate_page")
+    sec_doc_html = ""
+    if sec_doc:
+        sec_doc_url = f"{pfx}{sec_doc['image']}"
+        sec_doc_heading = sec_doc["heading"][lang]
+        sec_doc_caption = sec_doc["caption"][lang]
+        sec_doc_alt = sec_doc["alt"][lang]
+        sec_doc_html = f"""
+        <section class="section cert-secondary-doc-section" id="official-curriculum">
+          <div class="container">
+            <div class="section-header" style="margin-bottom: 1.75rem; text-align: center; max-width: 720px; margin-left: auto; margin-right: auto;">
+              <h2>{sec_doc_heading}</h2>
+            </div>
+
+            <div class="cert-secondary-doc-wrap">
+              <figure class="cert-showcase-figure">
+                <div class="cert-paper-frame cert-showcase-frame cert-secondary-paper" data-lightbox tabindex="0" role="button" aria-label="{sec_doc_heading} — {c_trans['certificate_alt_suffix']}">
+                  <img src="{sec_doc_url}" alt="{sec_doc_alt}" loading="eager" data-zoomable />
+                </div>
+                <figcaption class="cert-showcase-figcaption">
+                  <span>{sec_doc_caption}</span>
+                  <span class="zoom-hint">{c_trans['zoom_hint']}</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+        """
+
+    top_grid_cls = "cert-detail-top-grid cert-detail-top-grid--portrait" if modules else "cert-detail-top-grid"
+
     content = f"""
     <!-- Top Back Navigation -->
     <div class="container" style="padding-top: 1.5rem; padding-bottom: 0.5rem;">
@@ -1318,64 +1474,43 @@ def generate_certificate_detail_page(site, trans, cert, lang):
           <span class="project-status-badge">{c_issuer_short} · {c_date}</span>
         </div>
         <h1 class="detail-title">{c_title}</h1>
-        <p class="detail-lead" style="max-width: 760px;">{c_desc}</p>
+        {lead_html}
+        {intro_block_html}
       </div>
     </header>
 
     <!-- Prominent Original Certificate Showcase & Concise Training Overview -->
     <section class="section" style="padding-bottom: 2.25rem;">
       <div class="container">
-        <div class="cert-detail-top-grid">
+        <div class="{top_grid_cls}">
           <!-- Left: Original Certificate Display with Click-to-Enlarge Lightbox -->
           <figure class="cert-showcase-figure">
             <div class="cert-paper-frame cert-showcase-frame" data-lightbox tabindex="0" role="button" aria-label="{c_title} — {c_trans['certificate_alt_suffix']}">
               <img src="{cert_img_url}" alt="{c_title} — {c_issuer_full} ({c_recipient}, {c_date})" loading="eager" data-zoomable />
             </div>
             <figcaption class="cert-showcase-figcaption">
-              <span>{c_title} · {c_issuer_full} · {c_date}</span>
+              <span>{cert_caption}</span>
               <span class="zoom-hint">{c_trans['zoom_hint']}</span>
             </figcaption>
           </figure>
 
-          <!-- Right: Verified Metadata & Short Training Explanation -->
+          <!-- Right: Verified Metadata & Contextual Box -->
           <div class="cert-summary-col">
             <div class="cert-meta-card">
               <div class="cert-meta-grid">
-                <div class="cert-meta-item">
-                  <span class="cert-meta-label">{c_trans['issuer_label']}</span>
-                  <span class="cert-meta-val">{c_issuer_full}</span>
-                </div>
-                <div class="cert-meta-item">
-                  <span class="cert-meta-label">{c_trans['recipient_label']}</span>
-                  <span class="cert-meta-val">{c_recipient}</span>
-                </div>
-                <div class="cert-meta-item">
-                  <span class="cert-meta-label">{c_trans['date_label']}</span>
-                  <span class="cert-meta-val">{c_date}</span>
-                </div>
-                <div class="cert-meta-item">
-                  <span class="cert-meta-label">{c_trans['length_label']}</span>
-                  <span class="cert-meta-val">{c_length}</span>
-                </div>
-                <div class="cert-meta-item">
-                  <span class="cert-meta-label">{c_trans['completion_label']}</span>
-                  <span class="cert-meta-val">{c_pct}</span>
-                </div>
+                {meta_items_html}
               </div>
             </div>
 
-            <div class="cert-about-box">
-              <h2 class="cert-about-title">{expl_heading}</h2>
-              <div class="cert-about-prose">
-                {expl_paras}
-              </div>
-            </div>
+            {right_secondary_html}
           </div>
         </div>
       </div>
     </section>
 
     {exercises_grid_html}
+    {modules_html}
+    {sec_doc_html}
 
     <!-- Bottom Navigation Back to Overview -->
     <section class="section" style="padding-top: 0; padding-bottom: 3.5rem;">

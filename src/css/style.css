@@ -3254,7 +3254,6 @@ section.panel {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1684 / 1191;
   object-fit: contain;
   background: #ffffff;
   filter: none !important;
@@ -3327,6 +3326,12 @@ section.panel {
   margin: 0 auto;
 }
 
+.certificates-gallery--two {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
 .cert-card {
   position: relative;
   background: var(--bg-surface);
@@ -3355,6 +3360,7 @@ section.panel {
 .cert-card-media-wrap {
   background: var(--bg-surface-subtle);
   padding: 1.35rem;
+  height: 290px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3364,12 +3370,32 @@ section.panel {
 .cert-card-single .cert-card-media-wrap {
   border-bottom: none;
   border-right: 1px solid var(--border-subtle);
+  height: auto;
   padding: 1.75rem;
 }
 
 .cert-thumb-frame {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
+  max-height: 246px;
   transition: transform var(--transition-normal);
+}
+
+.cert-thumb-frame img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 242px;
+}
+
+.cert-card-single .cert-thumb-frame {
+  width: 100%;
+  max-height: none;
+}
+
+.cert-card-single .cert-thumb-frame img {
+  width: 100%;
+  max-height: none;
 }
 
 .cert-card:hover .cert-thumb-frame {
@@ -3380,7 +3406,7 @@ section.panel {
   padding: 1.5rem 1.75rem;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  flex: 1;
 }
 
 .cert-card-title {
@@ -3426,11 +3452,37 @@ section.panel {
 }
 
 /* Individual Certificate Detail Page */
+.cert-subheading {
+  color: var(--accent-steel) !important;
+  font-weight: 600;
+  margin-bottom: 1.15rem;
+}
+
+.cert-intro-prose {
+  max-width: 780px;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+.cert-intro-prose p {
+  margin-bottom: 0.85rem;
+}
+
+.cert-intro-prose p:last-child {
+  margin-bottom: 0;
+}
+
 .cert-detail-top-grid {
   display: grid;
   grid-template-columns: 1.18fr 0.82fr;
   gap: 2.25rem;
   align-items: start;
+}
+
+.cert-detail-top-grid--portrait {
+  grid-template-columns: minmax(300px, 460px) 1fr;
+  gap: 2.5rem;
 }
 
 .cert-showcase-figure {
@@ -3671,12 +3723,118 @@ section.panel {
   border-top: 1px solid var(--border-subtle);
 }
 
+/* Official Curriculum Modules Grid (e.g. Creo-ibb) */
+.cert-modules-section {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 3rem;
+  padding-bottom: 2.5rem;
+}
+
+.cert-modules-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.35rem;
+}
+
+.cert-module-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--card-shadow);
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.cert-module-card:hover {
+  border-color: var(--border-medium);
+  transform: translateY(-2px);
+}
+
+.cert-module-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.cert-module-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-steel);
+  background: rgba(120, 150, 173, 0.14);
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+}
+
+.cert-module-units {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.cert-module-title {
+  font-size: 1.06rem;
+  font-weight: 650;
+  color: var(--text-primary);
+  margin: 0 0 0.75rem;
+  line-height: 1.35;
+}
+
+.cert-module-bullets {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--text-secondary);
+  font-size: 0.87rem;
+  line-height: 1.55;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+/* Secondary Official Curriculum Document (e.g. Creo Page 2) */
+.cert-secondary-doc-section {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 2.75rem;
+  padding-bottom: 3rem;
+}
+
+.cert-secondary-doc-wrap {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+@media (max-width: 1020px) {
+  .cert-modules-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 900px) {
   .cert-detail-top-grid,
+  .cert-detail-top-grid--portrait,
   .cert-card-single,
   .home-cert-card {
     grid-template-columns: 1fr;
     gap: 1.5rem;
+  }
+
+  .cert-card-media-wrap {
+    height: 250px;
+  }
+
+  .cert-thumb-frame {
+    max-height: 210px;
+  }
+
+  .cert-thumb-frame img {
+    max-height: 206px;
   }
 
   .cert-card-single .cert-card-media-wrap {
@@ -3699,7 +3857,9 @@ section.panel {
 @media (max-width: 768px) {
   .cert-exercises-grid,
   .cert-meta-grid,
-  .certificates-gallery {
+  .certificates-gallery,
+  .certificates-gallery--two,
+  .cert-modules-grid {
     grid-template-columns: 1fr;
   }
 
@@ -3718,7 +3878,8 @@ section.panel {
   }
 
   .project-card:hover, .pillar-card:hover, .btn:hover, .schematic-svg,
-  .cert-card:hover, .cert-showcase-frame:hover, .home-cert-thumb-link:hover .home-cert-paper {
+  .cert-card:hover, .cert-showcase-frame:hover, .home-cert-thumb-link:hover .home-cert-paper,
+  .cert-module-card:hover {
     transform: none !important;
   }
 }

@@ -1,0 +1,258 @@
+{
+  "id": "creo-ibb",
+  "order": 2,
+  "completion_date_iso": "2026-10-16",
+  "eyebrow": {
+    "en": "PROFESSIONAL CAD TRAINING",
+    "de": "BERUFLICHE CAD-WEITERBILDUNG"
+  },
+  "title": {
+    "en": "Creo-Konstrukteur kompakt",
+    "de": "Creo-Konstrukteur kompakt"
+  },
+  "subheading": {
+    "en": "Professional CAD Training — ibb house of engineering GmbH",
+    "de": "CAD-Weiterbildung — ibb house of engineering GmbH"
+  },
+  "issuer": {
+    "en": "ibb house of engineering GmbH",
+    "de": "ibb house of engineering GmbH"
+  },
+  "issuer_full": {
+    "en": "ibb house of engineering GmbH",
+    "de": "ibb house of engineering GmbH"
+  },
+  "recipient": "Kunal Bhai Patel",
+  "completion_date": {
+    "en": "16 October 2026",
+    "de": "16. Oktober 2026"
+  },
+  "thumbnail": "media/certificates/creo-ibb/creo_certificate_page1.png",
+  "image": "media/certificates/creo-ibb/creo_certificate_page1.png",
+  "image_caption": {
+    "en": "Certificate of successful participation in the Creo-Konstrukteur kompakt training programme.",
+    "de": "Zertifikat über die erfolgreiche Teilnahme an der Weiterbildung Creo-Konstrukteur kompakt."
+  },
+  "secondary_certificate_page": {
+    "heading": {
+      "en": "Official Training Curriculum",
+      "de": "Offizielle Schulungsinhalte"
+    },
+    "image": "media/certificates/creo-ibb/creo_certificate_page2.png",
+    "caption": {
+      "en": "Official ibb certificate curriculum overview detailing the 6 modules (500 instructional units).",
+      "de": "Offizielle ibb-Zertifikatsübersicht über die 6 Schulungsmodule (500 Unterrichtseinheiten)."
+    },
+    "alt": {
+      "en": "Second page of the ibb house of engineering GmbH Creo-Konstrukteur kompakt certificate listing the detailed six-module curriculum",
+      "de": "Zweite Seite des ibb-Zertifikats Creo-Konstrukteur kompakt mit der detaillierten Übersicht der sechs Schulungsmodule"
+    }
+  },
+  "short_desc": {
+    "en": "Full-time professional CAD training in PTC Creo Parametric 7.0, covering parametric modeling, assemblies, technical drawings, surface design and sheet metal.",
+    "de": "Vollzeit-Weiterbildung in PTC Creo Parametric 7.0 mit Einzelteil- und Baugruppenkonstruktion, technischen Zeichnungen, Flächenmodellierung und Blechkonstruktion."
+  },
+  "card_cta": {
+    "en": "View Certificate & Training Details",
+    "de": "Zertifikat & Schulungsinhalte ansehen"
+  },
+  "category_badge": {
+    "en": "AZAV QUALIFICATION · 50 DAYS",
+    "de": "AZAV-WEITERBILDUNG · 50 TAGE"
+  },
+  "card_tags": {
+    "en": ["Creo 7.0", "6 Modules · 500 UE"],
+    "de": ["Creo 7.0", "6 Module · 500 UE"]
+  },
+  "summary_fields": {
+    "en": [
+      {"label": "Training period", "value": "10 August – 16 October 2026"},
+      {"label": "Duration", "value": "50 training days"},
+      {"label": "Software", "value": "Creo Parametric 7.0"},
+      {"label": "Curriculum", "value": "6 modules · 500 instructional units (UE)"},
+      {"label": "Issued by", "value": "ibb house of engineering GmbH"},
+      {"label": "Participant", "value": "Kunal Bhai Patel"}
+    ],
+    "de": [
+      {"label": "Zeitraum", "value": "10. August – 16. Oktober 2026"},
+      {"label": "Dauer", "value": "50 Unterrichtstage"},
+      {"label": "Software", "value": "Creo Parametric 7.0"},
+      {"label": "Schulungsumfang", "value": "6 Module · 500 Unterrichtseinheiten (UE)"},
+      {"label": "Anbieter", "value": "ibb house of engineering GmbH"},
+      {"label": "Teilnehmer", "value": "Kunal Bhai Patel"}
+    ]
+  },
+  "introduction": {
+    "en": [
+      "To further develop my mechanical design skills, I completed a full-time professional training programme in PTC Creo Parametric 7.0 at ibb house of engineering GmbH.",
+      "The programme covered parametric modeling, advanced part design, engineering drawings, assembly construction, surface modeling and sheet metal design.",
+      "It allowed me to build upon my previous CAD experience through structured training in professional design methods and workflows."
+    ],
+    "de": [
+      "Um meine Kenntnisse in der mechanischen Konstruktion weiter zu vertiefen, absolvierte ich bei ibb house of engineering GmbH eine Vollzeit-Weiterbildung in PTC Creo Parametric 7.0.",
+      "Die Schulung umfasste parametrische Modellierung, fortgeschrittene Einzelteilkonstruktion, technische Zeichnungen, Baugruppen, Flächenmodellierung und Blechkonstruktion.",
+      "Dabei konnte ich meine bisherigen CAD-Kenntnisse erweitern und professionelle Konstruktionsmethoden gezielt vertiefen."
+    ]
+  },
+  "modules_section": {
+    "heading": {
+      "en": "What I Learned",
+      "de": "Schulungsinhalte"
+    },
+    "badge": {
+      "en": "6 OFFICIAL MODULES · 500 UE TOTAL",
+      "de": "6 OFFIZIELLE MODULE · 500 UE GESAMT"
+    }
+  },
+  "modules": [
+    {
+      "num": "01",
+      "units": "100 UE",
+      "title": {
+        "en": "Part Modeling & CAD Fundamentals",
+        "de": "Grundlagen der CAD-Konstruktion"
+      },
+      "bullets": {
+        "en": [
+          "Parametric part modeling.",
+          "Basic assemblies and drawings.",
+          "Modeling according to design guidelines."
+        ],
+        "de": [
+          "Parametrische Einzelteilmodellierung.",
+          "Grundlagen von Baugruppen und Zeichnungen.",
+          "Konstruktion nach technischen Richtlinien."
+        ]
+      }
+    },
+    {
+      "num": "02",
+      "units": "100 UE",
+      "title": {
+        "en": "Advanced Parametric Design",
+        "de": "Fortgeschrittene Modellierung"
+      },
+      "bullets": {
+        "en": [
+          "Family tables and model variations.",
+          "Reference geometry and advanced features.",
+          "Ribs, rounds, patterns and draft features.",
+          "Parametric relationships and model dependencies."
+        ],
+        "de": [
+          "Familientabellen und Modellvarianten.",
+          "Referenzgeometrie und erweiterte Funktionen.",
+          "Rippen, Rundungen, Muster und Entformungsschrägen.",
+          "Parametrische Beziehungen und Modellabhängigkeiten."
+        ]
+      }
+    },
+    {
+      "num": "03",
+      "units": "50 UE",
+      "title": {
+        "en": "Technical Drawings",
+        "de": "Technische Zeichnungen"
+      },
+      "bullets": {
+        "en": [
+          "Creating and editing drawing views.",
+          "Dimensions and drawing annotations.",
+          "Detailing according to technical guidelines."
+        ],
+        "de": [
+          "Zeichnungsansichten erstellen und bearbeiten.",
+          "Bemaßungen und Zeichnungsnotizen.",
+          "Detaillierung nach technischen Richtlinien."
+        ]
+      }
+    },
+    {
+      "num": "04",
+      "units": "50 UE",
+      "title": {
+        "en": "Assembly Design & Top-Down Methods",
+        "de": "Baugruppenkonstruktion & Top-Down"
+      },
+      "bullets": {
+        "en": [
+          "Large assemblies.",
+          "Assembly references and simplified representations.",
+          "Top-down design.",
+          "Skeleton models and layouts.",
+          "Shared design data and assembly organization."
+        ],
+        "de": [
+          "Große Baugruppen.",
+          "Baugruppenreferenzen und vereinfachte Darstellungen.",
+          "Top-Down-Konstruktion.",
+          "Skelettmodelle und Layouts.",
+          "Gemeinsame Datennutzung."
+        ]
+      }
+    },
+    {
+      "num": "05",
+      "units": "100 UE",
+      "title": {
+        "en": "Surface Design",
+        "de": "Flächenmodellierung"
+      },
+      "bullets": {
+        "en": [
+          "Surface-modeling fundamentals.",
+          "Surface creation and operations.",
+          "Curve and surface analysis.",
+          "Imported geometries.",
+          "Integration with solid modeling."
+        ],
+        "de": [
+          "Grundlagen der Flächenkonstruktion.",
+          "Flächen erstellen und bearbeiten.",
+          "Kurven- und Flächenanalyse.",
+          "Importierte Geometrien.",
+          "Kombination von Flächen- und Volumenkörpern."
+        ]
+      }
+    },
+    {
+      "num": "06",
+      "units": "100 UE",
+      "title": {
+        "en": "Sheet Metal Modeling",
+        "de": "Blechkonstruktion"
+      },
+      "bullets": {
+        "en": [
+          "Sheet metal construction.",
+          "Bends and flat patterns.",
+          "Bend reliefs and cutouts.",
+          "Sheet metal features.",
+          "Manufacturing-oriented detailing."
+        ],
+        "de": [
+          "Grundlagen der Blechmodellierung.",
+          "Biegungen und Abwicklungen.",
+          "Biegeentlastungen und Ausschnitte.",
+          "Blechspezifische Funktionen.",
+          "Fertigungsgerechte Zeichnungen."
+        ]
+      }
+    }
+  ],
+  "experience_connection": {
+    "heading": {
+      "en": "Building on Practical Engineering Experience",
+      "de": "Aufbauend auf praktischer Konstruktionserfahrung"
+    },
+    "paragraph": {
+      "en": "My interest in CAD goes beyond creating 3D models. During the Rio sio research project, I used mechanical design tools to develop components for a real robotic inspection system. The Creo training helped me expand that practical experience with more advanced parametric methods, assembly strategies, surface design and manufacturing-oriented drawings.",
+      "de": "CAD ist für mich mehr als das Erstellen von 3D-Modellen. Im Forschungsprojekt Rio sio habe ich Bauteile für ein reales robotergestütztes Prüfsystem konstruiert. Durch die Creo-Weiterbildung konnte ich diese Erfahrungen um fortgeschrittene parametrische Methoden, Baugruppenstrategien, Flächenmodellierung und fertigungsgerechte Zeichnungen ergänzen."
+    },
+    "link_label": {
+      "en": "Explore the Rio sio Research Project",
+      "de": "Rio sio Forschungsprojekt ansehen"
+    },
+    "project_id": "rio-sio"
+  }
+}
