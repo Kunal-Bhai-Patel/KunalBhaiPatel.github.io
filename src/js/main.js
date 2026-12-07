@@ -182,14 +182,21 @@
     const modalImg = lightbox.querySelector('img');
     const modalCap = lightbox.querySelector('.lightbox-caption');
     const closeBtn = lightbox.querySelector('.lightbox-close');
+    let lastTriggerEl = null;
 
-    function openLightbox(img) {
+    function openLightbox(img, triggerEl) {
+      lastTriggerEl = triggerEl || img;
       modalImg.src = img.currentSrc || img.src;
       modalImg.alt = img.alt || '';
       
       const fig = img.closest('figure');
-      const figCap = fig ? fig.querySelector('figcaption') : null;
-      modalCap.textContent = figCap ? (figCap.textContent.replace(/🔍\s*(Click to zoom|Zoom)/gi, '').trim()) : (img.alt || '');
+      const secPlot = img.closest('.cert-secondary-plot-thumb');
+      if (secPlot) {
+        modalCap.textContent = (secPlot.getAttribute('aria-label') || img.alt || '').trim();
+      } else {
+        const figCap = fig ? fig.querySelector('figcaption') : null;
+        modalCap.textContent = figCap ? (figCap.textContent.replace(/🔍\s*(Click to zoom|Click to view larger|Zum Vergrößern klicken|Zoom)/gi, '').trim()) : (img.alt || '');
+      }
 
       lightbox.classList.add('is-open');
       document.body.style.overflow = 'hidden';
@@ -200,16 +207,30 @@
       lightbox.classList.remove('is-open');
       document.body.style.overflow = '';
       modalImg.src = '';
+      if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+        lastTriggerEl.focus();
+      }
+      lastTriggerEl = null;
     }
 
     zoomableImgs.forEach(img => {
+      const wrap = img.closest('[data-lightbox]');
       img.addEventListener('click', (e) => {
         e.stopPropagation();
-        openLightbox(img);
+        openLightbox(img, wrap || img);
       });
-      const wrap = img.closest('[data-lightbox]');
       if (wrap && wrap !== img) {
-        wrap.addEventListener('click', () => openLightbox(img));
+        wrap.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openLightbox(img, wrap);
+        });
+        wrap.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            e.stopPropagation();
+            openLightbox(img, wrap);
+          }
+        });
       }
     });
 

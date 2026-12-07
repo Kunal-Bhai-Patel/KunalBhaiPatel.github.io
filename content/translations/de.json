@@ -7,6 +7,7 @@
     "home": "Startseite",
     "projects": "Projekte",
     "research": "Forschung",
+    "certificates": "Zertifikate",
     "about": "Über mich",
     "contact": "Kontakt",
     "lang_toggle": "EN",
@@ -603,5 +604,27 @@
     },
     "back_to_research": "← Zurück zur Forschungsübersicht",
     "back_to_projects": "← Zurück zur Projektübersicht"
+  },
+  "home_certificates": {
+    "eyebrow": "WEITERLERNEN",
+    "heading": "Wissen erweitern",
+    "desc": "Durch praktische Übungen und Weiterbildungen entwickle ich meine technischen Kenntnisse stetig weiter.",
+    "cta": "Meine Zertifikate ansehen",
+    "featured_title": "Simulink Onramp",
+    "featured_meta": "MathWorks · 7. Dezember 2026"
+  },
+  "certificates_page": {
+    "eyebrow": "WEITERLERNEN",
+    "title": "Zertifikate & Weiterbildung",
+    "lead": "In der Technik gibt es immer etwas Neues zu lernen. Neben meinem Studium und meinen praktischen Projekten erweitere ich meine Kenntnisse durch Weiterbildungen und praktische Übungen.",
+    "issuer_label": "Ausgestellt von",
+    "date_label": "Abschlussdatum",
+    "length_label": "Kursumfang",
+    "completion_label": "Abschluss",
+    "recipient_label": "Teilnehmer",
+    "back_to_certificates": "← Zurück zu den Zertifikaten",
+    "zoom_hint": "🔍 Zum Vergrößern klicken",
+    "exercise_count_suffix": "dokumentierte Praxisübungen",
+    "certificate_alt_suffix": "Kursabschluss-Zertifikat — zum Vergrößern klicken"
   }
 }

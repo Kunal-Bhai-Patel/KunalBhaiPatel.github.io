@@ -7,6 +7,7 @@
     "home": "Home",
     "projects": "Projects",
     "research": "Research",
+    "certificates": "Certificates",
     "about": "About Me",
     "contact": "Contact",
     "lang_toggle": "DE",
@@ -603,5 +604,27 @@
     },
     "back_to_research": "← Back to Research Overview",
     "back_to_projects": "← Back to Projects"
+  },
+  "home_certificates": {
+    "eyebrow": "CONTINUOUS LEARNING",
+    "heading": "Continuous Learning",
+    "desc": "I continue to expand my engineering knowledge through practical training and structured learning.",
+    "cta": "View My Certificates",
+    "featured_title": "Simulink Onramp",
+    "featured_meta": "MathWorks · 7 December 2026"
+  },
+  "certificates_page": {
+    "eyebrow": "CONTINUOUS LEARNING",
+    "title": "Certifications & Professional Development",
+    "lead": "Engineering is a field where there is always something new to learn. Alongside my academic background and practical projects, I continue to develop my technical skills through structured training and hands-on exercises.",
+    "issuer_label": "Issued by",
+    "date_label": "Completed",
+    "length_label": "Course Length",
+    "completion_label": "Completion",
+    "recipient_label": "Recipient",
+    "back_to_certificates": "← Back to Certificates",
+    "zoom_hint": "🔍 Click to view larger",
+    "exercise_count_suffix": "practical exercises documented",
+    "certificate_alt_suffix": "Course Completion Certificate — click to enlarge"
   }
 }

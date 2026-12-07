@@ -359,6 +359,13 @@ def render_header(site, trans, lang, current_page, depth=0):
     elif current_page == "research":
         en_url = f"{pfx}en/research/"
         de_url = f"{pfx}de/research/"
+    elif current_page == "certificates":
+        en_url = f"{pfx}en/certificates/"
+        de_url = f"{pfx}de/certificates/"
+    elif current_page.startswith("cert-"):
+        cert_id = current_page.replace("cert-", "")
+        en_url = f"{pfx}en/certificates/{cert_id}/"
+        de_url = f"{pfx}de/certificates/{cert_id}/"
     elif current_page == "about":
         en_url = f"{pfx}en/about/"
         de_url = f"{pfx}de/about/"
@@ -380,6 +387,7 @@ def render_header(site, trans, lang, current_page, depth=0):
     home_url = f"{pfx}{lang}/"
     projects_url = f"{pfx}{lang}/projects/"
     research_url = f"{pfx}{lang}/research/"
+    certificates_url = f"{pfx}{lang}/certificates/"
     about_url = f"{pfx}{lang}/about/"
     contact_url = f"{pfx}{lang}/contact/"
 
@@ -387,6 +395,7 @@ def render_header(site, trans, lang, current_page, depth=0):
     home_cls = "active" if current_page == "home" else ""
     projects_cls = "active" if (current_page == "projects" or current_page.startswith("project-")) else ""
     research_cls = "active" if current_page == "research" else ""
+    certificates_cls = "active" if (current_page == "certificates" or current_page.startswith("cert-")) else ""
     about_cls = "active" if current_page == "about" else ""
     contact_cls = "active" if current_page == "contact" else ""
 
@@ -405,6 +414,7 @@ def render_header(site, trans, lang, current_page, depth=0):
             <li><a href="{home_url}" class="{home_cls}" data-nav="home">{nav['home']}</a></li>
             <li><a href="{projects_url}" class="{projects_cls}" data-nav="projects">{nav['projects']}</a></li>
             <li><a href="{research_url}" class="{research_cls}" data-nav="research">{nav['research']}</a></li>
+            <li><a href="{certificates_url}" class="{certificates_cls}" data-nav="certificates">{nav['certificates']}</a></li>
             <li><a href="{about_url}" class="{about_cls}" data-nav="about">{nav['about']}</a></li>
             <li><a href="{contact_url}" class="{contact_cls}" data-nav="contact">{nav['contact']}</a></li>
           </ul>
@@ -437,6 +447,7 @@ def render_header(site, trans, lang, current_page, depth=0):
           <li><a href="{home_url}" class="{home_cls}">{nav['home']}</a></li>
           <li><a href="{projects_url}" class="{projects_cls}">{nav['projects']}</a></li>
           <li><a href="{research_url}" class="{research_cls}">{nav['research']}</a></li>
+          <li><a href="{certificates_url}" class="{certificates_cls}">{nav['certificates']}</a></li>
           <li><a href="{about_url}" class="{about_cls}">{nav['about']}</a></li>
           <li><a href="{contact_url}" class="{contact_cls}">{nav['contact']}</a></li>
         </ul>
@@ -461,6 +472,7 @@ def render_footer(site, trans, lang, depth=0):
     home_url = f"{pfx}{lang}/"
     projects_url = f"{pfx}{lang}/projects/"
     research_url = f"{pfx}{lang}/research/"
+    certificates_url = f"{pfx}{lang}/certificates/"
     about_url = f"{pfx}{lang}/about/"
     contact_url = f"{pfx}{lang}/contact/"
 
@@ -490,6 +502,7 @@ def render_footer(site, trans, lang, depth=0):
               <li><a href="{projects_url}">{trans['featured_projects']['filter_professional']}</a></li>
               <li><a href="{projects_url}">{trans['featured_projects']['filter_personal']}</a></li>
               <li><a href="{research_url}">{trans['research_page']['title']}</a></li>
+              <li><a href="{certificates_url}">{trans['nav']['certificates']}</a></li>
               <li><a href="https://doi.org/10.1117/12.3111698" target="_blank" rel="noopener noreferrer">SPIE Paper (DOI) ↗</a></li>
             </ul>
           </div>
@@ -548,7 +561,7 @@ def render_html_shell(title, description, lang, content, site, trans, current_pa
   </script>
 
   <!-- CSS Design System -->
-  <link rel="stylesheet" href="{pfx}css/style.css?v=20261123c">
+  <link rel="stylesheet" href="{pfx}css/style.css?v=20261207a">
 </head>
 <body id="top">
   {header}
@@ -560,17 +573,17 @@ def render_html_shell(title, description, lang, content, site, trans, current_pa
   {footer}
 
   <!-- Client Interaction Script -->
-  <script src="{pfx}js/main.js?v=20261123c"></script>
+  <script src="{pfx}js/main.js?v=20261207a"></script>
 </body>
 </html>
 """
 
-def generate_homepage(site, trans, projects, lang):
+def generate_homepage(site, trans, projects, certificates, lang):
     """Generates the premium personal engineering homepage:
     1. Hero: Text & authentic portrait (photo2_Edited.png) in balanced editorial composition.
-    2. Two Sides of My Engineering (Where Research Meets Curiosity): 50/50 balance.
-    3. Selected Projects (A Few Things I've Built): Exactly 2 projects (Rio sio & Plottu).
-    4. Personal Story (It All Started with Curiosity): Warm, authentic biographical introduction.
+    2. Featured Engineering & Research Highlights: 3 balanced cards.
+    3. Personal Story (It All Started with Curiosity): Warm, authentic biographical introduction.
+    4. Continuous Learning: Compact Certifications preview linking to /certificates/.
     5. Get in Touch (Let's Talk Engineering): Welcoming contact teaser.
     """
     pfx = get_base_prefix(1)
@@ -792,6 +805,43 @@ def generate_homepage(site, trans, projects, lang):
     </section>
     """
 
+    # Section 4b: Compact Continuous Learning / Certifications Preview
+    hc = trans["home_certificates"]
+    first_cert = certificates[0] if certificates else None
+    cert_thumb_html = ""
+    if first_cert:
+        cert_title_str = first_cert["title"][lang]
+        cert_issuer_str = first_cert["issuer"][lang]
+        cert_date_str = first_cert["completion_date"][lang]
+        cert_thumb_html = f"""
+        <div class="home-cert-thumb-col">
+          <a href="{pfx}{lang}/certificates/" class="home-cert-thumb-link" aria-label="{hc['cta']}">
+            <div class="cert-paper-frame home-cert-paper">
+              <img src="{pfx}{first_cert['thumbnail']}" alt="{cert_title_str} — {cert_issuer_str}" loading="lazy" />
+            </div>
+            <span class="home-cert-caption">{cert_title_str} · {cert_issuer_str} · {cert_date_str}</span>
+          </a>
+        </div>
+        """
+
+    home_certs_html = f"""
+    <section class="section" id="home-certificates" style="padding-top: 0;">
+      <div class="container container-narrow">
+        <div class="home-cert-card">
+          <div class="home-cert-copy">
+            <span class="section-badge">{hc['eyebrow']}</span>
+            <h2 class="home-cert-title">{hc['heading']}</h2>
+            <p class="home-cert-desc">{hc['desc']}</p>
+            <div style="margin-top: 1.25rem;">
+              <a href="{pfx}{lang}/certificates/" class="btn btn-secondary btn-sm">{hc['cta']} →</a>
+            </div>
+          </div>
+          {cert_thumb_html}
+        </div>
+      </div>
+    </section>
+    """
+
     # Section 5: Get in Touch (Let's Talk Engineering)
     home_contact_html = f"""
     <section class="section" id="home-contact">
@@ -815,6 +865,7 @@ def generate_homepage(site, trans, projects, lang):
     {hero_html}
     {featured_work_html}
     {personal_story_html}
+    {home_certs_html}
     {home_contact_html}
     """
 
@@ -1074,6 +1125,277 @@ def generate_research_page(site, trans, lang):
         trans=trans,
         current_page="research",
         depth=2
+    )
+
+def generate_certificates_overview_page(site, trans, certificates, lang):
+    """Generates the expandable Certificates Overview gallery page (/en/certificates/, /de/certificates/).
+    Adapts cleanly for a single certificate (balanced horizontal card without awkward empty voids)
+    or multiple certificates (responsive 2-3 column gallery grid)."""
+    pfx = get_base_prefix(2)
+    c_trans = trans["certificates_page"]
+    is_single = len(certificates) == 1
+
+    cards_html = []
+    for cert in certificates:
+        c_id = cert["id"]
+        c_title = cert["title"][lang]
+        c_issuer = cert["issuer"][lang]
+        c_date = cert["completion_date"][lang]
+        c_desc = cert["short_desc"][lang]
+        c_cta = cert["card_cta"][lang]
+        c_badge = cert.get("category_badge", {}).get(lang, "")
+        c_len = cert.get("course_length", {}).get(lang, "")
+        c_pct = cert.get("completion", "")
+        detail_url = f"{pfx}{lang}/certificates/{c_id}/"
+        thumb_url = f"{pfx}{cert['thumbnail']}"
+
+        meta_pills = []
+        if c_pct:
+            meta_pills.append(f'<span class="tag-pill">{c_pct}</span>')
+        if c_len:
+            meta_pills.append(f'<span class="tag-pill">{c_len}</span>')
+        meta_pills_html = "".join(meta_pills)
+
+        card_cls = "cert-card cert-card-single" if is_single else "cert-card"
+        cards_html.append(f"""
+        <article class="{card_cls}">
+          <div class="cert-card-media-wrap">
+            <div class="cert-paper-frame cert-thumb-frame">
+              <img src="{thumb_url}" alt="{c_title} — {c_issuer}" class="cert-thumb-img" loading="eager" />
+            </div>
+          </div>
+          <div class="cert-card-body">
+            <div class="card-meta">
+              <span class="card-category">{c_issuer}</span>
+              <span class="project-status-badge">{c_date}</span>
+            </div>
+            <h2 class="cert-card-title">
+              <a href="{detail_url}" class="cert-card-stretched-link">{c_title}</a>
+            </h2>
+            <p class="cert-card-desc">{c_desc}</p>
+            <div class="card-tags" style="margin-bottom: 1.25rem;">
+              <span class="tag-pill">{c_badge}</span>
+              {meta_pills_html}
+            </div>
+            <div class="cert-card-action">
+              <span class="btn btn-primary btn-sm cert-card-cta-btn">
+                {c_cta} →
+              </span>
+            </div>
+          </div>
+        </article>
+        """)
+
+    grid_cls = "certificates-gallery certificates-gallery--single" if is_single else "certificates-gallery"
+    cards_str = "\n".join(cards_html)
+
+    content = f"""
+    <!-- Dedicated Certificates Overview Header -->
+    <header class="page-header">
+      <div class="container">
+        <span class="page-badge">{c_trans['eyebrow']}</span>
+        <h1 class="page-title">{c_trans['title']}</h1>
+        <p class="page-lead" style="max-width: 800px;">{c_trans['lead']}</p>
+      </div>
+    </header>
+
+    <!-- Certificates Gallery Section -->
+    <section class="section">
+      <div class="container">
+        <div class="{grid_cls}">
+          {cards_str}
+        </div>
+      </div>
+    </section>
+    """
+
+    return render_html_shell(
+        title=c_trans["title"],
+        description=c_trans["lead"],
+        lang=lang,
+        content=content,
+        site=site,
+        trans=trans,
+        current_page="certificates",
+        depth=2
+    )
+
+def generate_certificate_detail_page(site, trans, cert, lang):
+    """Generates an individual certificate detail page (/en/certificates/<id>/, /de/certificates/<id>/).
+    Features prominent lightbox-enabled display of the original certificate near the top,
+    concise training metadata & explanation, and a clean 2-column gallery of practical exercises."""
+    pfx = get_base_prefix(3)
+    c_trans = trans["certificates_page"]
+    c_id = cert["id"]
+    c_title = cert["title"][lang]
+    c_issuer_short = cert["issuer"][lang]
+    c_issuer_full = cert["issuer_full"][lang]
+    c_recipient = cert["recipient"]
+    c_date = cert["completion_date"][lang]
+    c_length = cert["course_length"][lang]
+    c_pct = cert["completion"]
+    c_desc = cert["short_desc"][lang]
+    c_badge = cert["category_badge"][lang]
+    cert_img_url = f"{pfx}{cert['image']}"
+    overview_url = f"{pfx}{lang}/certificates/"
+
+    expl = cert.get("training_explanation", {})
+    expl_heading = expl.get("heading", {}).get(lang, "")
+    expl_paras = "".join([f"<p>{p}</p>" for p in expl.get("paragraphs", {}).get(lang, [])])
+
+    ex_sec = cert.get("exercises_section", {})
+    exercises = cert.get("exercises", [])
+
+    exercises_cards_html = []
+    for ex in exercises:
+        ex_img_url = f"{pfx}{ex['image']}"
+        ex_alt = ex["alt"][lang]
+        ex_title = ex["title"][lang]
+        ex_desc = ex["description"][lang]
+        ex_num = ex.get("num", "")
+
+        secondary_html = ""
+        if ex.get("secondary_image"):
+            sec_url = f"{pfx}{ex['secondary_image']}"
+            sec_alt = ex["secondary_alt"][lang]
+            sec_lbl = ex["secondary_label"][lang]
+            secondary_html = f"""
+            <div class="cert-secondary-plot">
+              <div class="cert-secondary-plot-thumb" data-lightbox tabindex="0" role="button" aria-label="{sec_alt}">
+                <img src="{sec_url}" alt="{sec_alt}" loading="lazy" data-zoomable />
+                <span class="cert-secondary-plot-label">{sec_lbl} <span class="zoom-hint">{c_trans['zoom_hint']}</span></span>
+              </div>
+            </div>
+            """
+
+        exercises_cards_html.append(f"""
+        <figure class="photo-card cert-exercise-card">
+          <div class="photo-card-media cert-diagram-frame" data-lightbox tabindex="0" role="button" aria-label="{ex_title} — {c_trans['zoom_hint']}">
+            <img src="{ex_img_url}" alt="{ex_alt}" loading="eager" data-zoomable />
+          </div>
+          {secondary_html}
+          <figcaption class="cert-exercise-caption">
+            <div class="cert-exercise-title-row">
+              <span class="cert-exercise-num">{ex_num}</span>
+              <h3 class="cert-exercise-title">{ex_title}</h3>
+              <span class="zoom-hint" style="margin-left: auto;">{c_trans['zoom_hint']}</span>
+            </div>
+            <p class="cert-exercise-desc">{ex_desc}</p>
+          </figcaption>
+        </figure>
+        """)
+
+    exercises_grid_html = ""
+    if exercises:
+        exercises_str = "\n".join(exercises_cards_html)
+        exercises_grid_html = f"""
+        <section class="section cert-exercises-section" id="exercises">
+          <div class="container">
+            <div class="section-header" style="margin-bottom: 2.25rem; text-align: left; max-width: 780px;">
+              <span class="section-badge">{len(exercises)} · {c_trans['exercise_count_suffix'].upper()}</span>
+              <h2>{ex_sec['heading'][lang]}</h2>
+              <p class="section-desc" style="margin-left: 0; max-width: 760px;">{ex_sec['intro'][lang]}</p>
+            </div>
+
+            <div class="cert-exercises-grid">
+              {exercises_str}
+            </div>
+          </div>
+        </section>
+        """
+
+    content = f"""
+    <!-- Top Back Navigation -->
+    <div class="container" style="padding-top: 1.5rem; padding-bottom: 0.5rem;">
+      <a href="{overview_url}" class="back-link">{c_trans['back_to_certificates']}</a>
+    </div>
+
+    <!-- Certificate Header -->
+    <header class="detail-hero" style="padding-top: 1.5rem; padding-bottom: 2rem;">
+      <div class="container">
+        <div class="project-kicker-row">
+          <span class="kicker">{c_badge}</span>
+          <span class="project-status-badge">{c_issuer_short} · {c_date}</span>
+        </div>
+        <h1 class="detail-title">{c_title}</h1>
+        <p class="detail-lead" style="max-width: 760px;">{c_desc}</p>
+      </div>
+    </header>
+
+    <!-- Prominent Original Certificate Showcase & Concise Training Overview -->
+    <section class="section" style="padding-bottom: 2.25rem;">
+      <div class="container">
+        <div class="cert-detail-top-grid">
+          <!-- Left: Original Certificate Display with Click-to-Enlarge Lightbox -->
+          <figure class="cert-showcase-figure">
+            <div class="cert-paper-frame cert-showcase-frame" data-lightbox tabindex="0" role="button" aria-label="{c_title} — {c_trans['certificate_alt_suffix']}">
+              <img src="{cert_img_url}" alt="{c_title} — {c_issuer_full} ({c_recipient}, {c_date})" loading="eager" data-zoomable />
+            </div>
+            <figcaption class="cert-showcase-figcaption">
+              <span>{c_title} · {c_issuer_full} · {c_date}</span>
+              <span class="zoom-hint">{c_trans['zoom_hint']}</span>
+            </figcaption>
+          </figure>
+
+          <!-- Right: Verified Metadata & Short Training Explanation -->
+          <div class="cert-summary-col">
+            <div class="cert-meta-card">
+              <div class="cert-meta-grid">
+                <div class="cert-meta-item">
+                  <span class="cert-meta-label">{c_trans['issuer_label']}</span>
+                  <span class="cert-meta-val">{c_issuer_full}</span>
+                </div>
+                <div class="cert-meta-item">
+                  <span class="cert-meta-label">{c_trans['recipient_label']}</span>
+                  <span class="cert-meta-val">{c_recipient}</span>
+                </div>
+                <div class="cert-meta-item">
+                  <span class="cert-meta-label">{c_trans['date_label']}</span>
+                  <span class="cert-meta-val">{c_date}</span>
+                </div>
+                <div class="cert-meta-item">
+                  <span class="cert-meta-label">{c_trans['length_label']}</span>
+                  <span class="cert-meta-val">{c_length}</span>
+                </div>
+                <div class="cert-meta-item">
+                  <span class="cert-meta-label">{c_trans['completion_label']}</span>
+                  <span class="cert-meta-val">{c_pct}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="cert-about-box">
+              <h2 class="cert-about-title">{expl_heading}</h2>
+              <div class="cert-about-prose">
+                {expl_paras}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {exercises_grid_html}
+
+    <!-- Bottom Navigation Back to Overview -->
+    <section class="section" style="padding-top: 0; padding-bottom: 3.5rem;">
+      <div class="container">
+        <div class="cert-bottom-back-bar">
+          <a href="{overview_url}" class="btn btn-secondary">{c_trans['back_to_certificates']}</a>
+        </div>
+      </div>
+    </section>
+    """
+
+    return render_html_shell(
+        title=f"{c_title} — {c_issuer_short}",
+        description=c_desc,
+        lang=lang,
+        content=content,
+        site=site,
+        trans=trans,
+        current_page=f"cert-{c_id}",
+        depth=3
     )
 
 def generate_about_page(site, trans, lang):
@@ -3289,6 +3611,12 @@ def build_site():
     projects.sort(key=lambda p: (not p.get("featured", False), p["id"]))
     print(f"✓ Loaded {len(projects)} structured project files")
 
+    # Load all certificate definitions
+    cert_files = glob.glob(str(CONTENT_DIR / "certificates" / "*.json"))
+    certificates = [load_json(f) for f in cert_files]
+    certificates.sort(key=lambda c: (c.get("order", 99), c["id"]))
+    print(f"✓ Loaded {len(certificates)} structured certificate files")
+
     # 4. Generate root index.html (redirector) and 404.html
     with open(DIST_DIR / "index.html", "w", encoding="utf-8") as f:
         f.write(generate_root_redirect())
@@ -3304,9 +3632,9 @@ def build_site():
 
     # 5.1 Homepages (/en/, /de/)
     with open(en_dir / "index.html", "w", encoding="utf-8") as f:
-        f.write(generate_homepage(site, trans_en, projects, "en"))
+        f.write(generate_homepage(site, trans_en, projects, certificates, "en"))
     with open(de_dir / "index.html", "w", encoding="utf-8") as f:
-        f.write(generate_homepage(site, trans_de, projects, "de"))
+        f.write(generate_homepage(site, trans_de, projects, certificates, "de"))
     print("✓ Generated EN and DE Homepages (/en/, /de/)")
 
     # 5.2 Projects Pages (/en/projects/, /de/projects/)
@@ -3332,6 +3660,30 @@ def build_site():
     with open(de_res_dir / "index.html", "w", encoding="utf-8") as f:
         f.write(generate_research_page(site, trans_de, "de"))
     print("✓ Generated EN and DE Research Pages (/en/research/, /de/research/)")
+
+    # 5.3b Certificates Overview & Detail Pages (/en/certificates/, /de/certificates/)
+    en_cert_dir = en_dir / "certificates"
+    de_cert_dir = de_dir / "certificates"
+    en_cert_dir.mkdir(parents=True, exist_ok=True)
+    de_cert_dir.mkdir(parents=True, exist_ok=True)
+
+    with open(en_cert_dir / "index.html", "w", encoding="utf-8") as f:
+        f.write(generate_certificates_overview_page(site, trans_en, certificates, "en"))
+    with open(de_cert_dir / "index.html", "w", encoding="utf-8") as f:
+        f.write(generate_certificates_overview_page(site, trans_de, certificates, "de"))
+    print("✓ Generated EN and DE Certificates Overview Pages (/en/certificates/, /de/certificates/)")
+
+    for cert in certificates:
+        c_id = cert["id"]
+        c_en_dir = en_cert_dir / c_id
+        c_de_dir = de_cert_dir / c_id
+        c_en_dir.mkdir(parents=True, exist_ok=True)
+        c_de_dir.mkdir(parents=True, exist_ok=True)
+        with open(c_en_dir / "index.html", "w", encoding="utf-8") as f:
+            f.write(generate_certificate_detail_page(site, trans_en, cert, "en"))
+        with open(c_de_dir / "index.html", "w", encoding="utf-8") as f:
+            f.write(generate_certificate_detail_page(site, trans_de, cert, "de"))
+    print(f"✓ Generated bilingual detail pages for {len(certificates)} certificate(s)")
 
     # 5.4 About Pages (/en/about/, /de/about/)
     en_abt_dir = en_dir / "about"

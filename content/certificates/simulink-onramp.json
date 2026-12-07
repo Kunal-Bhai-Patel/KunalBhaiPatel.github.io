@@ -1,0 +1,145 @@
+{
+  "id": "simulink-onramp",
+  "order": 1,
+  "title": {
+    "en": "Simulink Onramp",
+    "de": "Simulink Onramp"
+  },
+  "issuer": {
+    "en": "MathWorks",
+    "de": "MathWorks"
+  },
+  "issuer_full": {
+    "en": "MathWorks Training Services",
+    "de": "MathWorks Training Services"
+  },
+  "recipient": "Kunal Bhai Patel",
+  "completion_date": {
+    "en": "7 December 2026",
+    "de": "7. Dezember 2026"
+  },
+  "course_length": {
+    "en": "2 hours",
+    "de": "2 Stunden"
+  },
+  "completion": "100%",
+  "thumbnail": "media/certificates/simulink-onramp/simulink_certificate.png",
+  "image": "media/certificates/simulink-onramp/simulink_certificate.png",
+  "short_desc": {
+    "en": "Introduction to graphical modeling, simulation and dynamic systems using Simulink.",
+    "de": "Grundlagen der grafischen Modellierung und Simulation dynamischer Systeme mit Simulink."
+  },
+  "card_cta": {
+    "en": "View Certificate & Exercises",
+    "de": "Zertifikat & Übungen ansehen"
+  },
+  "category_badge": {
+    "en": "COURSE COMPLETION CERTIFICATE",
+    "de": "KURSABSCHLUSS-ZERTIFIKAT"
+  },
+  "training_explanation": {
+    "heading": {
+      "en": "About This Training",
+      "de": "Über diesen Kurs"
+    },
+    "paragraphs": {
+      "en": [
+        "Simulink Onramp is an introductory, self-paced MathWorks training course focused on building, simulating, and analyzing dynamic systems in a block-diagram environment.",
+        "Through hands-on modeling exercises, I developed foundational practical familiarity with signal routing, integrators, discrete feedback loops, conditional switching, and evaluating simulated responses."
+      ],
+      "de": [
+        "Simulink Onramp ist ein einführender Selbstlernkurs von MathWorks zum grafischen Aufbau, zur Simulation und zur Auswertung dynamischer Systeme.",
+        "Durch praktische Übungsaufgaben habe ich grundlegende Erfahrungen mit Signalpfaden, Integratoren, einfachen diskreten Regelkreisen, logischem Umschalten und der Auswertung von Simulationsergebnissen gesammelt."
+      ]
+    }
+  },
+  "exercises_section": {
+    "heading": {
+      "en": "What I Practiced",
+      "de": "Was ich praktisch geübt habe"
+    },
+    "intro": {
+      "en": "During Simulink Onramp, I worked with graphical models to understand how dynamic systems can be represented, simulated and evaluated. The exercises covered mechanical systems, control logic and practical simulation workflows.",
+      "de": "Im Simulink-Onramp-Kurs habe ich verschiedene dynamische Systeme grafisch modelliert, simuliert und ausgewertet. Die Übungen behandelten mechanische Systeme, einfache Regelungen und den praktischen Umgang mit Simulink."
+    }
+  },
+  "exercises": [
+    {
+      "id": "double-mass-spring-damper",
+      "num": "01",
+      "title": {
+        "en": "Double Mass-Spring-Damper System",
+        "de": "Zwei-Massen-Feder-Dämpfer-System"
+      },
+      "description": {
+        "en": "Modeling the motion of two coupled masses using springs, damping elements and integrator blocks.",
+        "de": "Modellierung der Bewegung zweier gekoppelter Massen mit Federn, Dämpfern und Integratoren."
+      },
+      "image": "media/certificates/simulink-onramp/double-mass-spring-damper.webp",
+      "alt": {
+        "en": "Simulink block diagram of a Double Mass-Spring-Damper system with integrator, gain, and summing blocks",
+        "de": "Simulink-Blockdiagramm eines Zwei-Massen-Feder-Dämpfer-Systems mit Integrator-, Verstärkungs- und Summierblöcken"
+      }
+    },
+    {
+      "id": "thermostat-pi-control",
+      "num": "02",
+      "title": {
+        "en": "Thermostat & PI Control",
+        "de": "Temperaturregelung mit PI-Regler"
+      },
+      "description": {
+        "en": "Implementing a basic discrete PI controller and examining how a simulated system responds to temperature changes.",
+        "de": "Umsetzung eines einfachen diskreten PI-Reglers und Untersuchung des Temperaturverlaufs im simulierten System."
+      },
+      "image": "media/certificates/simulink-onramp/thermostat-controller.webp",
+      "alt": {
+        "en": "Simulink block diagram showing a discrete proportional-integral thermostat control loop",
+        "de": "Simulink-Blockdiagramm eines einfachen diskreten PI-Regelkreises zur Temperaturregelung"
+      },
+      "secondary_image": "media/certificates/simulink-onramp/thermostat-response.webp",
+      "secondary_alt": {
+        "en": "Simulated thermostat response curve comparing measured signal against target temperature requirement",
+        "de": "Simulierter Temperaturverlauf des PI-Reglers im Vergleich zur Sollvorgabe"
+      },
+      "secondary_label": {
+        "en": "Result graph: Temperature response curve",
+        "de": "Ergebnisdiagramm: Temperaturverlauf"
+      }
+    },
+    {
+      "id": "falcon-dive",
+      "num": "03",
+      "title": {
+        "en": "Peregrine Falcon Dive Simulation",
+        "de": "Simulation eines Wanderfalken im Sturzflug"
+      },
+      "description": {
+        "en": "Modeling motion under gravity and air resistance, including the effect of changes in aerodynamic drag.",
+        "de": "Modellierung der Bewegung unter Schwerkraft und Luftwiderstand sowie des Einflusses veränderter Luftwiderstandsparameter."
+      },
+      "image": "media/certificates/simulink-onramp/falcon-dive.webp",
+      "alt": {
+        "en": "Simulink block diagram modeling a peregrine falcon dive with gravity, quadratic drag, and altitude switch",
+        "de": "Simulink-Blockdiagramm der Sturzflug-Simulation mit Schwerkraft, quadratischem Luftwiderstand und Umschalter"
+      }
+    },
+    {
+      "id": "automotive-modes",
+      "num": "04",
+      "title": {
+        "en": "Automotive Performance Modes",
+        "de": "Fahrzeug-Betriebsmodi"
+      },
+      "description": {
+        "en": "Using input signals and logical conditions to switch between operating modes in a simplified automotive model.",
+        "de": "Nutzung von Eingangssignalen und logischen Bedingungen zum Umschalten zwischen verschiedenen Betriebsmodi in einem vereinfachten Fahrzeugmodell."
+      },
+      "image": "media/certificates/simulink-onramp/automotive-modes.webp",
+      "alt": {
+        "en": "Simulink model using speed and lateral acceleration signals with logical operators and switch block to select driving mode",
+        "de": "Simulink-Modell mit Geschwindigkeits- und Querbeschleunigungssignalen, Logikgattern und Umschaltblock"
+      }
+    }
+  ]
+}
