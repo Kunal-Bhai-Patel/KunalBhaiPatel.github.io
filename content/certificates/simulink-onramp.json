@@ -65,20 +65,29 @@
   },
   "exercises": [
     {
-      "id": "double-mass-spring-damper",
+      "id": "automotive-modes",
       "num": "01",
       "title": {
-        "en": "Double Mass-Spring-Damper System",
-        "de": "Zwei-Massen-Feder-Dämpfer-System"
+        "en": "Automotive Performance Modes",
+        "de": "Fahrzeug-Betriebsmodi"
       },
       "description": {
-        "en": "Modeling the motion of two coupled masses using springs, damping elements and integrator blocks.",
-        "de": "Modellierung der Bewegung zweier gekoppelter Massen mit Federn, Dämpfern und Integratoren."
+        "en": "Using input signals and logical conditions to switch between operating modes in a simplified automotive model.",
+        "de": "Nutzung von Eingangssignalen und logischen Bedingungen zum Umschalten zwischen verschiedenen Betriebsmodi in einem vereinfachten Fahrzeugmodell."
       },
-      "image": "media/certificates/simulink-onramp/double-mass-spring-damper.webp",
+      "image": "media/certificates/simulink-onramp/automotive-modes.webp",
       "alt": {
-        "en": "Simulink block diagram of a Double Mass-Spring-Damper system with integrator, gain, and summing blocks",
-        "de": "Simulink-Blockdiagramm eines Zwei-Massen-Feder-Dämpfer-Systems mit Integrator-, Verstärkungs- und Summierblöcken"
+        "en": "Simulink model using speed and lateral acceleration signals with logical operators and switch block to select driving mode",
+        "de": "Simulink-Modell mit Geschwindigkeits- und Querbeschleunigungssignalen, Logikgattern und Umschaltblock"
+      },
+      "secondary_image": "media/certificates/simulink-onramp/automotive-response.png",
+      "secondary_alt": {
+        "en": "Simulated mode switching graph comparing selected driving mode output against signal requirement",
+        "de": "Simulierter Schaltverlauf der Fahrzeug-Betriebsmodi im Vergleich zur Sollvorgabe"
+      },
+      "secondary_label": {
+        "en": "Result graph: Mode switching output",
+        "de": "Ergebnisdiagramm: Modus-Schaltverlauf"
       }
     },
     {
@@ -125,20 +134,20 @@
       }
     },
     {
-      "id": "automotive-modes",
+      "id": "double-mass-spring-damper",
       "num": "04",
       "title": {
-        "en": "Automotive Performance Modes",
-        "de": "Fahrzeug-Betriebsmodi"
+        "en": "Double Mass-Spring-Damper System",
+        "de": "Zwei-Massen-Feder-Dämpfer-System"
       },
       "description": {
-        "en": "Using input signals and logical conditions to switch between operating modes in a simplified automotive model.",
-        "de": "Nutzung von Eingangssignalen und logischen Bedingungen zum Umschalten zwischen verschiedenen Betriebsmodi in einem vereinfachten Fahrzeugmodell."
+        "en": "Modeling the motion of two coupled masses using springs, damping elements and integrator blocks.",
+        "de": "Modellierung der Bewegung zweier gekoppelter Massen mit Federn, Dämpfern und Integratoren."
       },
-      "image": "media/certificates/simulink-onramp/automotive-modes.webp",
+      "image": "media/certificates/simulink-onramp/double-mass-spring-damper.webp",
       "alt": {
-        "en": "Simulink model using speed and lateral acceleration signals with logical operators and switch block to select driving mode",
-        "de": "Simulink-Modell mit Geschwindigkeits- und Querbeschleunigungssignalen, Logikgattern und Umschaltblock"
+        "en": "Simulink block diagram of a Double Mass-Spring-Damper system with integrator, gain, and summing blocks",
+        "de": "Simulink-Blockdiagramm eines Zwei-Massen-Feder-Dämpfer-Systems mit Integrator-, Verstärkungs- und Summierblöcken"
       }
     }
   ]
