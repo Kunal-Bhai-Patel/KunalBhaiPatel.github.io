@@ -1,0 +1,90 @@
+{
+  "id": "industrial-testbench",
+  "category": "personal",
+  "category_label": {
+    "en": "Personal Engineering Project · Industrial Automation",
+    "de": "Eigenprojekt · Industrieautomation"
+  },
+  "featured": true,
+  "status": {
+    "en": "Commissioned · 8 Dec 2026",
+    "de": "Inbetriebnahme · 8. Dez. 2026"
+  },
+  "provenance": "VERIFIED-DOCUMENTATION",
+  "period": "December 2026 (Commissioned 8 Dec 2026)",
+  "organization": "Personal Engineering Project · Educational Laboratory Demonstrator",
+  "repo_url": "",
+  "title": {
+    "en": "Industrial Testbench V1.0",
+    "de": "Industrial Testbench V1.0"
+  },
+  "subtitle": {
+    "en": "Embedded Process Control, Industrial Communication & Supervisory Automation",
+    "de": "Eingebettete Prozessregelung, industrielle Kommunikation & übergeordnete Automatisierung"
+  },
+  "one_liner": {
+    "en": "An integrated industrial automation demonstrator implementing embedded digital PI control, bidirectional Modbus TCP and OPC UA communication, MATLAB-based supervisory control and quantitative Simulink validation.",
+    "de": "Ein integrierter Automatisierungs-Demonstrator mit eingebetteter digitaler PI-Regelung, bidirektionaler Modbus-TCP- und OPC-UA-Kommunikation, MATLAB-Bedienoberfläche und quantitativer Simulink-Validierung."
+  },
+  "image": "media/projects/industrial-testbench/hmi_operational.png",
+  "hardware_image": "media/projects/industrial-testbench/physical_esp32.jpg",
+  "report_pdf": "downloads/Industrial_Testbench_Technical_Report.pdf",
+  "tags": [
+    "ESP32",
+    "Embedded C++",
+    "Industrial Automation",
+    "Modbus TCP",
+    "OPC UA",
+    "Python",
+    "MATLAB",
+    "Simulink",
+    "PI Control",
+    "I²C",
+    "HMI",
+    "TCP/IP",
+    "Numerical Modelling",
+    "Experimental Validation"
+  ],
+  "content": {
+    "en": {
+      "problem": "Learning industrial automation protocols and feedback control in isolation often stops at purely software simulations or isolated register blinking. The engineering objective was to build an end-to-end supervisory control testbench where a physical microcontroller runs deterministic-style discrete digital PI regulation, exposes registers over real TCP/IP industrial networking (Modbus TCP), converts protocols cleanly via an asynchronous OPC UA gateway, and is supervised from a graphical HMI with fault handling and independent Simulink numerical verification — without requiring additional purchased plant hardware.",
+      "approach": "An IdeaSpark ESP32-WROOM-32 board executes a cooperative 10 Hz digital PI controller with conditional-integration anti-windup and an explicit Euler first-order thermal plant model (tau = 20 s, K = 0.6 deg C/%, Tamb = 22 deg C). The controller runs a Modbus TCP server on Port 502 while rendering local diagnostics to an onboard SSD1306-compatible I²C OLED and USB-UART serial monitor. A Python gateway (PyModbus + asyncua) bridges Modbus TCP registers into a hierarchical IEC 62541 OPC UA server on localhost Port 4840, separating requested commands from confirmed controller readback. Finally, a MATLAB R2026b HMI supervises live trends, fault suppression, and CSV logging, while an independent continuous Simulink model verifies step-response accuracy.",
+      "contributions": [
+        "Engineered embedded C++ firmware (Rev 0.5) executing discrete PI feedback, actuator saturation (0–100%), conditional-integration anti-windup, explicit Euler thermal integration, and SSD1306 I²C OLED telemetry.",
+        "Implemented bidirectional Modbus TCP server register mapping (Holding 0 / 40001 SP, Input 0 / 30001 PV, uint16 ×10 scaling) verified over 2.4 GHz Wi-Fi STA.",
+        "Built asynchronous Python Modbus-to-OPC UA protocol gateway (asyncua + PyModbus v3.11.1) with command mailbox isolation, range checking (22–75 °C), and register readback confirmation.",
+        "Developed MATLAB R2026b supervisory HMI (Rev 1.1) with 1 s acquisition, 120 s rolling trends, 5 s stale-data suppression, communication fault detection, and CSV export.",
+        "Executed quantitative numerical validation against an independent Simulink reference model (RMSE 0.0253 °C, MAE 0.0181 °C across 115 samples)."
+      ],
+      "specs": [
+        {"key": "Platform", "value": "IdeaSpark ESP-WROOM-32 (Dual-core 32-bit Xtensa LX6, up to 240 MHz)"},
+        {"key": "Process Plant", "value": "Mathematically simulated PT1 thermal model (no physical heater/sensor)"},
+        {"key": "Protocols", "value": "Modbus TCP (Port 502) & OPC UA IEC 62541 (Port 4840)"},
+        {"key": "Software Stack", "value": "Embedded C++ (Arduino IDE 2.3.11), Python (PyModbus 3.11.1 + asyncua), MATLAB R2026b / Simulink"},
+        {"key": "Model Agreement", "value": "RMSE 0.0253 °C · MAE 0.0181 °C · Max Deviation 0.0657 °C"},
+        {"key": "Step Performance", "value": "Rise time 24.55 s · Settling time 40.98 s · Overshoot 0% recorded"}
+      ],
+      "lessons": "Transparent separation between real communication/hardware execution and mathematical plant modeling is vital in engineering demonstrators. Building and testing the full stack from bitwise uint16 scaling and anti-windup math up to OPC UA namespace design and failure diagnostics revealed how real industrial architectures decouple requested commands from confirmed controller state—while highlighting OPC UA restart recovery as a concrete improvement area for V2."
+    },
+    "de": {
+      "problem": "Das Erlernen industrieller Kommunikationsprotokolle und digitaler Regelungstechnik bleibt oft bei reinen Desktop-Simulationen stehen. Ziel dieses Projekts war der Aufbau eines durchgängigen Automatisierungs-Prüfstands auf realer Mikrocontroller-Hardware: Ein physischer ESP32 führt eine digitale PI-Regelung mit mathematischem thermischem Streckenmodell aus, stellt Register über echtes Modbus TCP bereit, kommuniziert über ein asynchrones Python OPC-UA-Gateway mit einer MATLAB-Bedienoberfläche (HMI) und wird quantitativ gegen ein unabhängiges Simulink-Referenzmodell validiert – ohne zusätzliche Hardware-Ausgaben.",
+      "approach": "Ein IdeaSpark ESP32-WROOM-32-Board führt einen digitalen PI-Regler im nominalen 100-ms-Takt (10 Hz) mit bedingter Integrations-Anti-Windup-Logik und expliziter Euler-Integration eines PT1-Modells (tau = 20 s, K = 0,6 °C/%, Tamb = 22 °C) aus. Gleichzeitig arbeitet der ESP32 als Modbus-TCP-Server auf Port 502 und zeigt Diagnosedaten auf einem I²C-OLED sowie per USB-UART an. Ein Python-Gateway (PyModbus + asyncua) überführt die Register in ein strukturiertes OPC-UA-Informationsmodell (Port 4840) und bestätigt Sollwertkommandos per Register-Rücklesung. Eine MATLAB-R2026b-HMI visualisiert Trends, erkennt Störungen und exportiert CSV-Daten.",
+      "contributions": [
+        "Entwicklung der Embedded-C++-Firmware (Rev. 0.5) mit diskretem PI-Regler, Stellgrößenbegrenzung (0–100 %), Anti-Windup, expliziter Euler-Integration und I²C-OLED-Anzeige.",
+        "Umsetzung der Modbus-TCP-Server-Schnittstelle (Holding-Register 0 / 40001 SP, Input-Register 0 / 30001 PV, uint16 ×10 Skalierung) über 2,4 GHz WLAN.",
+        "Aufbau des asynchronen Python-Protokoll-Gateways (asyncua + PyModbus v3.11.1) mit Kommandoprüfung (22–75 °C) und Rücklesebestätigung.",
+        "Erstellung einer grafischen MATLAB-R2026b-HMI (Rev. 1.1) mit 1-s-Abtastung, 120-s-Trenddarstellung, Störungserkennung, Datenausblendung und CSV-Export.",
+        "Quantitative numerische Validierung gegen ein unabhängiges Simulink-Referenzmodell (RMSE 0,0253 °C, MAE 0,0181 °C über 115 Messpunkte)."
+      ],
+      "specs": [
+        {"key": "Hardwareplattform", "value": "IdeaSpark ESP-WROOM-32 (Dual-Core Xtensa LX6, bis 240 MHz)"},
+        {"key": "Regelstrecke", "value": "Mathematisch simuliertes PT1-Temperaturmodell (kein physischer Sensor/Heizer)"},
+        {"key": "Protokolle", "value": "Modbus TCP (Port 502) & OPC UA IEC 62541 (Port 4840)"},
+        {"key": "Software-Stack", "value": "Embedded C++ (Arduino IDE 2.3.11), Python (PyModbus 3.11.1 + asyncua), MATLAB R2026b / Simulink"},
+        {"key": "Modellübereinstimmung", "value": "RMSE 0,0253 °C · MAE 0,0181 °C · Max. Abweichung 0,0657 °C"},
+        {"key": "Sprungantwort", "value": "Anstiegszeit 24,55 s · Ausregelzeit 40,98 s · Überschwingen 0 %"}
+      ],
+      "lessons": "Eine klare Trennung zwischen realer Mikrocontroller-/Netzwerkausführung und mathematischer Streckensimulation ist entscheidend für ingenieurtechnische Glaubwürdigkeit. Der Aufbau von der 16-Bit-Registerskalierung bis zur OPC-UA-Kommunikation und Fehlerdiagnose zeigte, wie industrielle Leitsysteme Sollwertwünsche sauber von bestätigten Steuerungszuständen entkoppeln – und machte die OPC-UA-Wiederverbindung nach Gateway-Neustart als offenes Thema für eine nächste Version sichtbar."
+    }
+  }
+}

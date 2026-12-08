@@ -1,0 +1,17 @@
+{
+  "samples": 115,
+  "first_sample_s": 0.0382304,
+  "last_sample_s": 119.3162696,
+  "rise_time_s": 24.549982382352944,
+  "settling_time_sample_s": 40.9770593,
+  "first_70_s": 60.0312269,
+  "rmse_C": 0.025320722815939316,
+  "mae_C": 0.018129831870158132,
+  "max_abs_deviation_C": 0.0656517654899389,
+  "mean_interval_s": 1.0462985894736843,
+  "median_interval_s": 1.0204844999999985,
+  "max_interval_s": 4.687384000000001,
+  "hmi_rows": 707,
+  "hmi_valid": 704,
+  "hmi_invalid": 3
+}

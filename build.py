@@ -15,6 +15,7 @@ import shutil
 import glob
 import urllib.parse
 from pathlib import Path
+from industrial_testbench_page import generate_industrial_testbench_detail
 
 BASE_DIR = Path(__file__).resolve().parent
 CONTENT_DIR = BASE_DIR / "content"
@@ -561,7 +562,7 @@ def render_html_shell(title, description, lang, content, site, trans, current_pa
   </script>
 
   <!-- CSS Design System -->
-  <link rel="stylesheet" href="{pfx}css/style.css?v=20261208a">
+  <link rel="stylesheet" href="{pfx}css/style.css?v=20261208b">
 </head>
 <body id="top">
   {header}
@@ -663,7 +664,7 @@ def generate_homepage(site, trans, projects, certificates, lang):
         plottu_desc = "Eigenkonstruierte Zwei-Achs-Kinematik mit Schrittmotoren, Servo-Stiftabhebung und ESP32-FluidNC-Steuerung für kabelloses G-Code-Streaming über WLAN."
         plottu_cta = "Werkstattprojekt ansehen"
 
-        all_projects_cta = "Alle Projekte ansehen (8) →"
+        all_projects_cta = f"Alle Projekte ansehen ({len(projects)}) →"
         research_cta = "Forschungsübersicht & SPIE-Publikation →"
     else:
         sec_badge = "WHERE RESEARCH MEETS CURIOSITY"
@@ -688,7 +689,7 @@ def generate_homepage(site, trans, projects, certificates, lang):
         plottu_desc = "Custom dual-axis gantry driven by stepper motors, micro-servo pen actuation, and ESP32 FluidNC firmware streaming G-code over local Wi-Fi."
         plottu_cta = "Explore Maker Project"
 
-        all_projects_cta = "Explore All Projects (8) →"
+        all_projects_cta = f"Explore All Projects ({len(projects)}) →"
         research_cta = "Research Overview & SPIE Paper →"
 
     concept_badge_plottu = f'<span class="concept-badge"><span class="concept-badge-dot"></span>{"Concept · In Documentation" if lang == "en" else "Konzept · In Dokumentation"}</span>'
@@ -3537,6 +3538,8 @@ def generate_project_detail(site, trans, project, lang):
         return generate_man_energy_detail(site, trans, project, lang)
     if project["id"] == "cobotic-inspection":
         return generate_cobotic_inspection_detail(site, trans, project, lang)
+    if project["id"] == "industrial-testbench":
+        return generate_industrial_testbench_detail(site, trans, project, lang, render_html_shell)
 
     pfx = get_base_prefix(3)
     p_content = project["content"][lang]
@@ -3823,7 +3826,8 @@ def build_site():
     js_dist.mkdir(parents=True, exist_ok=True)
     
     shutil.copy(SRC_DIR / "css" / "style.css", css_dist / "style.css")
-    shutil.copy(SRC_DIR / "js" / "main.js", js_dist / "main.js")
+    for js_file in (SRC_DIR / "js").glob("*.js"):
+        shutil.copy(js_file, js_dist / js_file.name)
     
     public_dir = BASE_DIR / "public"
     if public_dir.exists():
