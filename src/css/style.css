@@ -3332,6 +3332,10 @@ section.panel {
   margin: 0 auto;
 }
 
+.certificates-gallery--three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 .cert-card {
   position: relative;
   background: var(--bg-surface);
@@ -3798,6 +3802,115 @@ section.panel {
   gap: 0.35rem;
 }
 
+.cert-module-summary {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.62;
+}
+
+/* Verification Action inside Meta Card */
+.cert-verify-block {
+  margin-top: 1.15rem;
+  padding-top: 1.1rem;
+  border-top: 1px dashed var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.cert-verify-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.cert-verify-note {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* Conceptual SVG Schematic Card */
+.cert-concept-section {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 2.5rem;
+  padding-bottom: 2.75rem;
+}
+
+.cert-concept-figure {
+  margin: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--card-shadow);
+}
+
+.cert-concept-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cert-concept-svg .svg-box-primary {
+  fill: var(--bg-surface-subtle);
+  stroke: var(--accent-steel);
+  stroke-width: 2;
+}
+
+.cert-concept-svg .svg-box-secondary {
+  fill: var(--bg-surface-subtle);
+  stroke: var(--border-medium);
+  stroke-width: 1.6;
+}
+
+.cert-concept-svg .svg-bus-bar {
+  fill: rgba(120, 150, 173, 0.14);
+  stroke: var(--accent-steel);
+  stroke-width: 1.8;
+}
+
+.cert-concept-svg .svg-link-line {
+  stroke: var(--accent-steel);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+
+.cert-concept-svg .svg-node-dot {
+  fill: var(--accent-steel);
+}
+
+.cert-concept-svg .svg-title {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  fill: var(--text-primary);
+}
+
+.cert-concept-svg .svg-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--text-secondary);
+}
+
+.cert-concept-svg .svg-bus-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  fill: var(--accent-steel);
+}
+
+.cert-concept-caption {
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
 /* Secondary Official Curriculum Document (e.g. Creo Page 2) */
 .cert-secondary-doc-section {
   border-top: 1px solid var(--border-subtle);
@@ -3811,7 +3924,8 @@ section.panel {
 }
 
 @media (max-width: 1020px) {
-  .cert-modules-grid {
+  .cert-modules-grid,
+  .certificates-gallery--three {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -3859,12 +3973,17 @@ section.panel {
   .cert-meta-grid,
   .certificates-gallery,
   .certificates-gallery--two,
+  .certificates-gallery--three,
   .cert-modules-grid {
     grid-template-columns: 1fr;
   }
 
   .cert-card-body {
     padding: 1.25rem;
+  }
+
+  .cert-concept-figure {
+    padding: 1rem;
   }
 }
 

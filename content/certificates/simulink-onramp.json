@@ -1,6 +1,7 @@
 {
   "id": "simulink-onramp",
-  "order": 1,
+  "order": 2,
+  "completion_date_iso": "2026-12-07",
   "title": {
     "en": "Simulink Onramp",
     "de": "Simulink Onramp"

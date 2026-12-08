@@ -1,0 +1,227 @@
+{
+  "id": "profinet-industrial-ethernet",
+  "order": 1,
+  "completion_date_iso": "2026-12-08",
+  "eyebrow": {
+    "en": "INDUSTRIAL COMMUNICATION · FOUNDATION TRAINING",
+    "de": "INDUSTRIELLE KOMMUNIKATION · GRUNDLAGENKURS"
+  },
+  "title": {
+    "en": "PROFINET and Industrial Ethernet",
+    "de": "PROFINET and Industrial Ethernet"
+  },
+  "card_title": {
+    "en": "PROFINET and Industrial Ethernet",
+    "de": "PROFINET und Industrial Ethernet"
+  },
+  "subheading": {
+    "en": "Foundation Course — EDWartens",
+    "de": "Grundlagenkurs — EDWartens"
+  },
+  "issuer": {
+    "en": "EDWartens / Wartens Ltd",
+    "de": "EDWartens / Wartens Ltd"
+  },
+  "issuer_full": {
+    "en": "Wartens Ltd (through the EDWartens training portal)",
+    "de": "Wartens Ltd (über das Trainingsportal EDWartens)"
+  },
+  "recipient": "Kunal Bhai Patel",
+  "completion_date": {
+    "en": "8 December 2026",
+    "de": "8. Dezember 2026"
+  },
+  "thumbnail": "media/certificates/profinet-industrial-ethernet/EDW-G-2026-00934.png",
+  "image": "media/certificates/profinet-industrial-ethernet/EDW-G-2026-00934.png",
+  "image_caption": {
+    "en": "Certificate of Completion · ID EDW-G-2026-00934 · PROFINET and Industrial Ethernet: Foundation Course",
+    "de": "Abschlusszertifikat · ID EDW-G-2026-00934 · PROFINET and Industrial Ethernet: Foundation Course"
+  },
+  "short_desc": {
+    "en": "Foundation course covering industrial Ethernet, PROFINET communication, network configuration, device integration and diagnostics.",
+    "de": "Grundlagenkurs zu Industrial Ethernet, PROFINET-Kommunikation, Netzwerkkonfiguration, Geräteintegration und Fehlersuche."
+  },
+  "card_cta": {
+    "en": "View Certificate & Course Details",
+    "de": "Zertifikat & Kursinhalte ansehen"
+  },
+  "category_badge": {
+    "en": "CERTIFICATE OF COMPLETION · BEGINNER",
+    "de": "ABSCHLUSSZERTIFIKAT · GRUNDLAGEN"
+  },
+  "card_tags": {
+    "en": ["Passed · 100%", "ID: EDW-G-2026-00934"],
+    "de": ["Bestanden · 100 %", "ID: EDW-G-2026-00934"]
+  },
+  "verification": {
+    "url": "https://edwartens.com/verification/EDW-G-2026-00934?k=XGIuVc-xn7pd8FGK",
+    "label": {
+      "en": "Verify Certificate",
+      "de": "Zertifikat überprüfen"
+    },
+    "note": {
+      "en": "Official provider verification via EDWartens portal (Certificate ID: EDW-G-2026-00934).",
+      "de": "Offizielle Überprüfung über das EDWartens-Portal (Zertifikatsnummer: EDW-G-2026-00934)."
+    }
+  },
+  "summary_fields": {
+    "en": [
+      {"label": "Completed", "value": "8 December 2026"},
+      {"label": "Provider", "value": "EDWartens (Wartens Ltd)"},
+      {"label": "Level", "value": "Beginner"},
+      {"label": "Course", "value": "Approximately 4 hours"},
+      {"label": "Assessment", "value": "Passed · 100%"},
+      {"label": "Credential ID", "value": "EDW-G-2026-00934"}
+    ],
+    "de": [
+      {"label": "Abgeschlossen", "value": "8. Dezember 2026"},
+      {"label": "Anbieter", "value": "EDWartens (Wartens Ltd)"},
+      {"label": "Niveau", "value": "Grundlagen"},
+      {"label": "Kursdauer", "value": "ca. 4 Stunden"},
+      {"label": "Abschlussprüfung", "value": "Bestanden · 100 %"},
+      {"label": "Zertifikatsnummer", "value": "EDW-G-2026-00934"}
+    ]
+  },
+  "introduction": {
+    "en": [
+      "To expand my knowledge of industrial automation, I completed a foundation course in PROFINET and Industrial Ethernet.",
+      "The training introduced the structure of industrial communication networks, real-time data exchange, device configuration, network topology and fault diagnosis.",
+      "It also covered the roles of PLC controllers and field devices, communication timing, safety communication and the integration of different industrial network technologies."
+    ],
+    "de": [
+      "Um meine Kenntnisse in der industriellen Automatisierung zu erweitern, habe ich einen Grundlagenkurs zu PROFINET und Industrial Ethernet abgeschlossen.",
+      "Dabei habe ich mich mit industriellen Netzwerken, dem Datenaustausch in Echtzeit, der Gerätekonfiguration, Netzwerktopologien und der Fehlersuche beschäftigt.",
+      "Weitere Themen waren die Kommunikation zwischen SPS und Feldgeräten, Übertragungszeiten, Sicherheitskommunikation und die Verbindung unterschiedlicher Industrienetzwerke."
+    ]
+  },
+  "experience_connection": {
+    "heading": {
+      "en": "Connecting Industrial Experience with New Knowledge",
+      "de": "Industrieerfahrung und neue Kenntnisse verbinden"
+    },
+    "paragraphs": {
+      "en": [
+        "During my time at MAN Energy Solutions, I gained practical experience operating industrial laboratory systems using Siemens PCS 7. That experience encouraged me to learn more about the communication technologies behind modern automation systems.",
+        "The PROFINET course helped me develop a better theoretical understanding of how controllers, field devices and industrial networks exchange information, complementing my background in mechatronics and experimental engineering."
+      ],
+      "de": [
+        "Bei MAN Energy Solutions sammelte ich praktische Erfahrungen mit industriellen Laboranlagen und Siemens PCS 7. Dadurch entstand mein Interesse, auch die Kommunikation zwischen Steuerungen und Feldgeräten besser zu verstehen.",
+        "Der PROFINET-Grundlagenkurs hat mir geholfen, die Funktionsweise industrieller Netzwerke und den Datenaustausch zwischen Steuerungen und Geräten besser kennenzulernen."
+      ]
+    },
+    "link_label": {
+      "en": "Explore MAN Energy Solutions Experience",
+      "de": "MAN Energy Solutions Praxiserfahrung ansehen"
+    },
+    "project_id": "man-energy"
+  },
+  "modules_section": {
+    "heading": {
+      "en": "Topics Covered During Training",
+      "de": "Themen der Weiterbildung"
+    },
+    "badge": {
+      "en": "FOUNDATION CURRICULUM · 6 CORE AREAS",
+      "de": "GRUNDLAGENKURS · 6 KERNBEREICHE"
+    },
+    "disclaimer": {
+      "en": "Introductory online training modules introducing industrial communication architectures and diagnostic fundamentals.",
+      "de": "Einführende Online-Schulungsmodule zu industriellen Kommunikationsarchitekturen und Diagnosegrundlagen."
+    }
+  },
+  "modules": [
+    {
+      "num": "01",
+      "units": "Topics",
+      "units_de": "Thema",
+      "title": {
+        "en": "Industrial Networks & Communication Fundamentals",
+        "de": "Industrielle Netzwerke & Kommunikation"
+      },
+      "summary": {
+        "en": "Automation pyramid, OSI model, distributed I/O, Ethernet addressing and fundamental differences between industrial and conventional networks.",
+        "de": "Automatisierungspyramide, OSI-Modell, dezentrale Ein- und Ausgänge, Ethernet-Adressierung und Grundlagen industrieller Netzwerke."
+      }
+    },
+    {
+      "num": "02",
+      "units": "PROFINET IO",
+      "units_de": "PROFINET IO",
+      "title": {
+        "en": "PROFINET Communication",
+        "de": "PROFINET-Kommunikation"
+      },
+      "summary": {
+        "en": "Roles of IO controllers, IO devices and supervisors, cyclic data exchange, real-time communication and the structure of PROFINET devices.",
+        "de": "Aufgaben von IO-Controllern, IO-Devices und Supervisorn, zyklischer Datenaustausch, Echtzeitkommunikation und Aufbau von PROFINET-Geräten."
+      }
+    },
+    {
+      "num": "03",
+      "units": "Timing",
+      "units_de": "Echtzeit",
+      "title": {
+        "en": "RT, IRT & Communication Timing",
+        "de": "Echtzeitkommunikation & Übertragungszeiten"
+      },
+      "summary": {
+        "en": "Differences between RT and IRT, update times, watchdog monitoring, communication cycles and introductory PROFIdrive concepts.",
+        "de": "Unterschiede zwischen RT und IRT, Aktualisierungszeiten, Watchdog-Überwachung, Kommunikationszyklen und Grundlagen von PROFIdrive."
+      }
+    },
+    {
+      "num": "04",
+      "units": "Topology",
+      "units_de": "Topologie",
+      "title": {
+        "en": "Configuration & Network Topology",
+        "de": "Konfiguration & Netzwerktopologien"
+      },
+      "summary": {
+        "en": "GSDML files, device names, network addressing, cabling, line and star topologies, and ring redundancy using MRP.",
+        "de": "GSDML-Dateien, Gerätenamen, Netzwerkadressierung, Verkabelung, Linien- und Sterntopologien sowie Ringredundanz mit MRP."
+      }
+    },
+    {
+      "num": "05",
+      "units": "Integration",
+      "units_de": "Integration",
+      "title": {
+        "en": "PROFIsafe, OPC UA & Gateways",
+        "de": "PROFIsafe, OPC UA & Gateways"
+      },
+      "summary": {
+        "en": "Safety communication principles, OPC UA data exchange and introductory integration of AS-i and EtherNet/IP devices through gateways.",
+        "de": "Grundlagen der Sicherheitskommunikation, Datenaustausch über OPC UA und Anbindung von AS-i- und EtherNet/IP-Geräten über Gateways."
+      }
+    },
+    {
+      "num": "06",
+      "units": "Diagnostics",
+      "units_de": "Diagnose",
+      "title": {
+        "en": "Diagnostics & Industrial Network Security",
+        "de": "Diagnose & Netzwerksicherheit"
+      },
+      "summary": {
+        "en": "Systematic troubleshooting, device diagnostics, network monitoring concepts, protocol comparison and basic industrial network security.",
+        "de": "Systematische Fehlersuche, Gerätediagnose, Grundlagen der Netzwerküberwachung, Protokollvergleich und Sicherheit industrieller Netzwerke."
+      }
+    }
+  ],
+  "conceptual_diagram": {
+    "id": "profinet-roles",
+    "kicker": {
+      "en": "CONCEPTUAL ARCHITECTURE · PROFINET ROLES",
+      "de": "KONZEPTIONELLE ARCHITEKTUR · PROFINET-ROLLEN"
+    },
+    "heading": {
+      "en": "Conceptual PROFINET Communication Structure",
+      "de": "Konzeptioneller Aufbau der PROFINET-Kommunikation"
+    },
+    "caption": {
+      "en": "Simplified conceptual schematic illustrating standard PROFINET device roles studied during the foundation course (not an industrial plant commissioning diagram).",
+      "de": "Vereinfachte konzeptionelle Darstellung der im Grundlagenkurs behandelten PROFINET-Geräterollen (kein Schaltplan einer realen Industrieanlage)."
+    }
+  }
+}

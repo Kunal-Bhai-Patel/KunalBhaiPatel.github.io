@@ -561,7 +561,7 @@ def render_html_shell(title, description, lang, content, site, trans, current_pa
   </script>
 
   <!-- CSS Design System -->
-  <link rel="stylesheet" href="{pfx}css/style.css?v=20261207b">
+  <link rel="stylesheet" href="{pfx}css/style.css?v=20261208a">
 </head>
 <body id="top">
   {header}
@@ -1130,16 +1130,17 @@ def generate_research_page(site, trans, lang):
 def generate_certificates_overview_page(site, trans, certificates, lang):
     """Generates the expandable Certificates Overview gallery page (/en/certificates/, /de/certificates/).
     Adapts cleanly for 1 certificate (balanced horizontal card), 2 certificates (centered 2-column grid),
-    or 3+ certificates (responsive 2-3 column gallery grid)."""
+    3 certificates (balanced 3-column desktop row), or 4+ certificates (responsive 2-3 column gallery grid)."""
     pfx = get_base_prefix(2)
     c_trans = trans["certificates_page"]
     is_single = len(certificates) == 1
     is_two = len(certificates) == 2
+    is_three = len(certificates) == 3
 
     cards_html = []
     for cert in certificates:
         c_id = cert["id"]
-        c_title = cert["title"][lang]
+        c_title = cert.get("card_title", cert["title"])[lang]
         c_issuer = cert["issuer"][lang]
         c_date = cert["completion_date"][lang]
         c_desc = cert["short_desc"][lang]
@@ -1194,6 +1195,8 @@ def generate_certificates_overview_page(site, trans, certificates, lang):
         grid_cls = "certificates-gallery certificates-gallery--single"
     elif is_two:
         grid_cls = "certificates-gallery certificates-gallery--two"
+    elif is_three:
+        grid_cls = "certificates-gallery certificates-gallery--three"
     else:
         grid_cls = "certificates-gallery"
     cards_str = "\n".join(cards_html)
@@ -1229,13 +1232,63 @@ def generate_certificates_overview_page(site, trans, certificates, lang):
         depth=2
     )
 
+def render_profinet_conceptual_svg(lang="en"):
+    """Generates a simplified, theme-adaptive conceptual SVG diagram explaining standard PROFINET roles."""
+    ctrl_title = "IO Controller (PLC)" if lang == "en" else "IO-Controller (SPS)"
+    ctrl_sub = "Cyclic process control" if lang == "en" else "Zyklische Prozesssteuerung"
+    sup_title = "Engineering PC / IO Supervisor" if lang == "en" else "Engineering-PC / IO-Supervisor"
+    sup_sub = "Configuration & diagnostics" if lang == "en" else "Konfiguration & Diagnose"
+    net_label = "INDUSTRIAL ETHERNET / PROFINET NETWORK" if lang == "en" else "INDUSTRIAL ETHERNET / PROFINET-NETZWERK"
+    io_title = "IO Device — Remote I/O" if lang == "en" else "IO-Device — Dezentrale E/A"
+    io_sub = "Field sensors & actuators" if lang == "en" else "Feldsensoren & Aktoren"
+    drv_title = "IO Device — Drive System" if lang == "en" else "IO-Device — Antriebssystem"
+    drv_sub = "Motor & motion interface" if lang == "en" else "Antriebs- & Bewegungsschnittstelle"
+
+    return f"""
+    <svg class="cert-concept-svg" viewBox="0 0 820 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{net_label}">
+      <!-- Top Row: Controller & Engineering Supervisor -->
+      <rect x="115" y="24" width="230" height="72" rx="8" class="svg-box-primary" />
+      <text x="230" y="54" text-anchor="middle" class="svg-title">{ctrl_title}</text>
+      <text x="230" y="76" text-anchor="middle" class="svg-sub">{ctrl_sub}</text>
+
+      <rect x="475" y="24" width="230" height="72" rx="8" class="svg-box-secondary" />
+      <text x="590" y="54" text-anchor="middle" class="svg-title">{sup_title}</text>
+      <text x="590" y="76" text-anchor="middle" class="svg-sub">{sup_sub}</text>
+
+      <!-- Vertical links to Industrial Ethernet Bus -->
+      <line x1="230" y1="96" x2="230" y2="148" class="svg-link-line" />
+      <line x1="590" y1="96" x2="590" y2="148" class="svg-link-line" />
+      <circle cx="230" cy="148" r="4.5" class="svg-node-dot" />
+      <circle cx="590" cy="148" r="4.5" class="svg-node-dot" />
+
+      <!-- Center Network Backbone Bar -->
+      <rect x="55" y="136" width="710" height="36" rx="18" class="svg-bus-bar" />
+      <text x="410" y="159" text-anchor="middle" class="svg-bus-label">{net_label}</text>
+
+      <!-- Vertical links to Field IO Devices -->
+      <line x1="230" y1="172" x2="230" y2="214" class="svg-link-line" />
+      <line x1="590" y1="172" x2="590" y2="214" class="svg-link-line" />
+      <circle cx="230" cy="172" r="4.5" class="svg-node-dot" />
+      <circle cx="590" cy="172" r="4.5" class="svg-node-dot" />
+
+      <!-- Bottom Row: Field IO Devices -->
+      <rect x="115" y="214" width="230" height="72" rx="8" class="svg-box-secondary" />
+      <text x="230" y="244" text-anchor="middle" class="svg-title">{io_title}</text>
+      <text x="230" y="266" text-anchor="middle" class="svg-sub">{io_sub}</text>
+
+      <rect x="475" y="214" width="230" height="72" rx="8" class="svg-box-secondary" />
+      <text x="590" y="244" text-anchor="middle" class="svg-title">{drv_title}</text>
+      <text x="590" y="266" text-anchor="middle" class="svg-sub">{drv_sub}</text>
+    </svg>
+    """
+
 def generate_certificate_detail_page(site, trans, cert, lang):
     """Generates an individual certificate detail page (/en/certificates/<id>/, /de/certificates/<id>/).
     Supports:
     - Prominent lightbox-enabled display of the original certificate near the top (landscape or portrait)
-    - Data-driven training metadata & introductory narrative
+    - Data-driven training metadata, external verification button, & introductory narrative
     - Interactive practical exercises gallery (e.g. Simulink Onramp)
-    - Structured curriculum modules grid + secondary official curriculum page + engineering relevance link (e.g. Creo-ibb)."""
+    - Structured curriculum modules / topic cards + secondary official curriculum page + conceptual diagram + engineering relevance link."""
     pfx = get_base_prefix(3)
     c_trans = trans["certificates_page"]
     c_id = cert["id"]
@@ -1299,7 +1352,23 @@ def generate_certificate_detail_page(site, trans, cert, lang):
         </div>
         """
 
-    # Right column secondary box: either training_explanation (Simulink) or experience_connection (Creo)
+    # Optional external certificate verification button
+    ver_html = ""
+    ver = cert.get("verification")
+    if ver:
+        ver_url = ver["url"]
+        ver_lbl = ver["label"][lang]
+        ver_note = ver.get("note", {}).get(lang, "")
+        ver_html = f"""
+        <div class="cert-verify-block">
+          <a href="{ver_url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm cert-verify-btn">
+            {ver_lbl} ↗
+          </a>
+          <span class="cert-verify-note">{ver_note}</span>
+        </div>
+        """
+
+    # Right column secondary box: either training_explanation (Simulink) or experience_connection (Creo / PROFINET)
     right_secondary_html = ""
     expl = cert.get("training_explanation", {})
     exp_conn = cert.get("experience_connection", {})
@@ -1316,14 +1385,17 @@ def generate_certificate_detail_page(site, trans, cert, lang):
         """
     elif exp_conn:
         conn_heading = exp_conn["heading"][lang]
-        conn_para = exp_conn["paragraph"][lang]
+        conn_paras = exp_conn.get("paragraphs", {}).get(lang)
+        if not conn_paras and exp_conn.get("paragraph"):
+            conn_paras = [exp_conn["paragraph"][lang]]
+        conn_paras_html = "".join([f"<p>{p}</p>" for p in (conn_paras or [])])
         conn_lbl = exp_conn["link_label"][lang]
         conn_proj = exp_conn["project_id"]
         right_secondary_html = f"""
         <div class="cert-about-box">
           <h2 class="cert-about-title">{conn_heading}</h2>
           <div class="cert-about-prose">
-            <p>{conn_para}</p>
+            {conn_paras_html}
           </div>
           <div style="margin-top: 1rem;">
             <a href="{pfx}{lang}/projects/{conn_proj}/" class="about-milestone-link">{conn_lbl} →</a>
@@ -1392,33 +1464,39 @@ def generate_certificate_detail_page(site, trans, cert, lang):
         </section>
         """
 
-    # Six official curriculum modules section (e.g. Creo-ibb)
+    # Six official curriculum modules / course topic cards (Creo-ibb or PROFINET)
     mod_sec = cert.get("modules_section", {})
     modules = cert.get("modules", [])
     modules_html = ""
     if modules:
         mod_cards = []
-        mod_word = "Module" if lang == "en" else "Modul"
+        is_bullet_mode = "bullets" in modules[0]
+        item_word = ("Module" if lang == "en" else "Modul") if is_bullet_mode else ("Topic" if lang == "en" else "Thema")
         for m in modules:
-            bullets_li = "".join([f"<li>{b}</li>" for b in m["bullets"][lang]])
+            unit_label = m.get("units_de", m.get("units", "")) if lang == "de" else m.get("units", "")
+            if is_bullet_mode:
+                bullets_li = "".join([f"<li>{b}</li>" for b in m["bullets"][lang]])
+                body_html = f'<ul class="cert-module-bullets">{bullets_li}</ul>'
+            else:
+                body_html = f'<p class="cert-module-summary">{m["summary"][lang]}</p>'
             mod_cards.append(f"""
             <article class="cert-module-card">
               <div class="cert-module-header">
-                <span class="cert-module-badge">{mod_word} {m['num']}</span>
-                <span class="cert-module-units">{m['units']}</span>
+                <span class="cert-module-badge">{item_word} {m['num']}</span>
+                <span class="cert-module-units">{unit_label}</span>
               </div>
               <h3 class="cert-module-title">{m['title'][lang]}</h3>
-              <ul class="cert-module-bullets">
-                {bullets_li}
-              </ul>
+              {body_html}
             </article>
             """)
+        disc_html = f'<p class="section-desc" style="margin-left: 0; max-width: 760px;">{mod_sec["disclaimer"][lang]}</p>' if mod_sec.get("disclaimer") else ""
         modules_html = f"""
         <section class="section cert-modules-section" id="curriculum">
           <div class="container">
             <div class="section-header" style="margin-bottom: 2.25rem; text-align: left; max-width: 780px;">
               <span class="section-badge">{mod_sec['badge'][lang]}</span>
               <h2>{mod_sec['heading'][lang]}</h2>
+              {disc_html}
             </div>
 
             <div class="cert-modules-grid">
@@ -1458,7 +1536,27 @@ def generate_certificate_detail_page(site, trans, cert, lang):
         </section>
         """
 
-    top_grid_cls = "cert-detail-top-grid cert-detail-top-grid--portrait" if modules else "cert-detail-top-grid"
+    # Optional conceptual vector schematic (e.g. PROFINET roles)
+    cd = cert.get("conceptual_diagram")
+    cd_html = ""
+    if cd and cd.get("id") == "profinet-roles":
+        cd_html = f"""
+        <section class="section cert-concept-section" id="conceptual-roles">
+          <div class="container">
+            <div class="section-header" style="margin-bottom: 1.5rem; text-align: left; max-width: 780px;">
+              <span class="section-badge">{cd['kicker'][lang]}</span>
+              <h2 style="font-size: 1.5rem;">{cd['heading'][lang]}</h2>
+            </div>
+            <figure class="cert-concept-figure">
+              {render_profinet_conceptual_svg(lang)}
+              <figcaption class="cert-concept-caption">{cd['caption'][lang]}</figcaption>
+            </figure>
+          </div>
+        </section>
+        """
+
+    is_portrait_cert = bool(sec_doc)
+    top_grid_cls = "cert-detail-top-grid cert-detail-top-grid--portrait" if is_portrait_cert else "cert-detail-top-grid"
 
     content = f"""
     <!-- Top Back Navigation -->
@@ -1494,12 +1592,13 @@ def generate_certificate_detail_page(site, trans, cert, lang):
             </figcaption>
           </figure>
 
-          <!-- Right: Verified Metadata & Contextual Box -->
+          <!-- Right: Verified Metadata, External Verification Link, & Contextual Box -->
           <div class="cert-summary-col">
             <div class="cert-meta-card">
               <div class="cert-meta-grid">
                 {meta_items_html}
               </div>
+              {ver_html}
             </div>
 
             {right_secondary_html}
@@ -1510,6 +1609,7 @@ def generate_certificate_detail_page(site, trans, cert, lang):
 
     {exercises_grid_html}
     {modules_html}
+    {cd_html}
     {sec_doc_html}
 
     <!-- Bottom Navigation Back to Overview -->
@@ -3746,10 +3846,10 @@ def build_site():
     projects.sort(key=lambda p: (not p.get("featured", False), p["id"]))
     print(f"✓ Loaded {len(projects)} structured project files")
 
-    # Load all certificate definitions
+    # Load all certificate definitions sorted newest first by completion_date_iso
     cert_files = glob.glob(str(CONTENT_DIR / "certificates" / "*.json"))
     certificates = [load_json(f) for f in cert_files]
-    certificates.sort(key=lambda c: (c.get("order", 99), c["id"]))
+    certificates.sort(key=lambda c: c.get("completion_date_iso", ""), reverse=True)
     print(f"✓ Loaded {len(certificates)} structured certificate files")
 
     # 4. Generate root index.html (redirector) and 404.html
