@@ -638,13 +638,13 @@ def generate_homepage(site, trans, projects, certificates, lang):
 
     # Section 2: Where Research Meets Curiosity — 3 Featured Engineering Highlights
     rio_card_img = f"{pfx}media/research/rio-sio/rio_sio_card.jpg"
+    tb_card_img = f"{pfx}media/projects/industrial-testbench/hmi_operational.png"
     man_card_img = f"{pfx}media/research/man-energy/man_test_bench_illustrative.jpg"
-    plottu_card_img = f"{pfx}media/projects/plottu/plottu_h_structure_plotter.jpg"
 
     if lang == "de":
         sec_badge = "WO FORSCHUNG AUF NEUGIER TRIFFT"
-        sec_title = "Ausgewählte Arbeiten aus Forschung & Werkstatt"
-        sec_desc = "Eine ausgewogene Auswahl aus hochpräziser optischer Robotik, industrieller Prüfstandspraxis und praktischer Werkstatt-Mechatronik."
+        sec_title = "Ausgewählte Arbeiten aus Forschung & Automation"
+        sec_desc = "Eine ausgewählte Übersicht aus hochpräziser optischer Robotik, eingebetteter Prozessregelung & Industrieprotokollen sowie industrieller Hochdruck-Prüfstandspraxis."
 
         rio_cat = "FORSCHUNG & MESSTECHNIK · TH DEGGENDORF"
         rio_status = "Masterarbeit"
@@ -652,24 +652,25 @@ def generate_homepage(site, trans, projects, certificates, lang):
         rio_desc = "Master-Forschungsarbeit am TC Teisnach Optik zur automatisierten Prüfung mikroskopischer Oberflächendefekte bis ca. 6 µm mittels FANUC-Cobot und Spezialbeleuchtung."
         rio_cta = "Forschungsprojekt erkunden"
 
+        tb_cat = "EIGENPROJEKT · INDUSTRIEAUTOMATION"
+        tb_status = "Inbetriebnahme · Dez. 2026"
+        tb_title = "Industrial Testbench V1.0"
+        tb_desc = "ESP32-Automatisierungsprüfstand mit digitaler PI-Regelung, Modbus TCP, OPC-UA-Gateway (Python), MATLAB-Bedienoberfläche und Simulink-Validierung (RMSE 0,0253 °C)."
+        tb_cta = "Testbench-Projekt ansehen"
+        tb_repo_cta = "GitHub: Industrial-Testbench-V1 ↗"
+
         man_cat = "INDUSTRIEPRAXIS · PRÜFSTANDSTECHNIK"
         man_status = "Werkstudententätigkeit"
         man_title = "MAN Energy Solutions: Hochdruck-Prüfstände"
         man_desc = "Bedienung von Hochdruck-Prüfständen (N₂/O₂), Mehrventil-Schaltsequenzen, Siemens PCS 7 SCADA-Prozessüberwachung und Erstellung zweisprachiger Betriebshandbücher."
         man_cta = "Industrieprojekt ansehen"
 
-        plottu_cat = "MECHATRONIK & PROTOTYPING · WERKSTATT"
-        plottu_status = "In Dokumentation"
-        plottu_title = "Plottu: WLAN-gestützter Stiftplotter"
-        plottu_desc = "Eigenkonstruierte Zwei-Achs-Kinematik mit Schrittmotoren, Servo-Stiftabhebung und ESP32-FluidNC-Steuerung für kabelloses G-Code-Streaming über WLAN."
-        plottu_cta = "Werkstattprojekt ansehen"
-
         all_projects_cta = f"Alle Projekte ansehen ({len(projects)}) →"
         research_cta = "Forschungsübersicht & SPIE-Publikation →"
     else:
         sec_badge = "WHERE RESEARCH MEETS CURIOSITY"
         sec_title = "Featured Engineering & Research Highlights"
-        sec_desc = "A balanced selection spanning precision optical robotics, industrial test bench operations, and hands-on workshop mechatronics."
+        sec_desc = "A balanced selection spanning precision optical robotics, embedded process control & industrial protocols, and high-pressure industrial test bench systems."
 
         rio_cat = "RESEARCH & METROLOGY · TH DEGGENDORF"
         rio_status = "Master's Research"
@@ -677,22 +678,21 @@ def generate_homepage(site, trans, projects, certificates, lang):
         rio_desc = "Master's thesis research at TC Teisnach Optik automating surface defect detection down to ~6 µm using a FANUC CR-7iA/L collaborative robot and specialized illumination."
         rio_cta = "Explore Research Project"
 
+        tb_cat = "PERSONAL PROJECT · INDUSTRIAL AUTOMATION"
+        tb_status = "Commissioned · Dec 2026"
+        tb_title = "Industrial Testbench V1.0"
+        tb_desc = "ESP32-based industrial automation testbench with discrete PI control, Modbus TCP, OPC UA gateway (Python), MATLAB supervisory HMI, and Simulink validation (RMSE 0.0253 °C)."
+        tb_cta = "Explore Testbench Project"
+        tb_repo_cta = "GitHub: Industrial-Testbench-V1 ↗"
+
         man_cat = "INDUSTRIAL EXPERIENCE · TEST BENCH"
         man_status = "Working Student Experience"
         man_title = "MAN Energy Solutions: High-Pressure Systems"
         man_desc = "Operation of high-pressure N₂/O₂ test bench systems, valve sequencing, Siemens PCS 7 SCADA monitoring, and authoring comprehensive bilingual operating manuals."
         man_cta = "Explore Industrial Experience"
 
-        plottu_cat = "MECHATRONICS & PROTOTYPING · WORKSHOP"
-        plottu_status = "In Documentation"
-        plottu_title = "Plottu: Wireless Desktop Pen Plotter"
-        plottu_desc = "Custom dual-axis gantry driven by stepper motors, micro-servo pen actuation, and ESP32 FluidNC firmware streaming G-code over local Wi-Fi."
-        plottu_cta = "Explore Maker Project"
-
         all_projects_cta = f"Explore All Projects ({len(projects)}) →"
         research_cta = "Research Overview & SPIE Paper →"
-
-    concept_badge_plottu = f'<span class="concept-badge"><span class="concept-badge-dot"></span>{"Concept · In Documentation" if lang == "en" else "Konzept · In Dokumentation"}</span>'
 
     featured_work_html = f"""
     <section class="section" id="featured-work">
@@ -728,7 +728,32 @@ def generate_homepage(site, trans, projects, certificates, lang):
             </div>
           </article>
 
-          <!-- Highlight 2: MAN Energy Solutions -->
+          <!-- Highlight 2: Industrial Testbench V1.0 -->
+          <article class="project-card" data-category="personal">
+            <a href="{pfx}{lang}/projects/industrial-testbench/" class="card-media" style="background: #0d131a;" aria-label="{tb_title}">
+              <img src="{tb_card_img}" alt="{tb_title}" class="project-card-img" style="object-fit: contain;" loading="lazy" />
+            </a>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-category">{tb_cat}</span>
+                <span class="project-status-badge">{tb_status}</span>
+              </div>
+              <h3 class="card-title"><a href="{pfx}{lang}/projects/industrial-testbench/">{tb_title}</a></h3>
+              <p class="card-desc">{tb_desc}</p>
+              <div class="card-tags">
+                <span class="tag-pill">ESP32</span>
+                <span class="tag-pill">Modbus TCP</span>
+                <span class="tag-pill">OPC UA</span>
+                <span class="tag-pill">MATLAB / Simulink</span>
+              </div>
+              <div style="margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                <a href="{pfx}{lang}/projects/industrial-testbench/" class="btn btn-secondary btn-sm" style="width: 100%;">{tb_cta} →</a>
+                <a href="https://github.com/Kunal-Bhai-Patel/Industrial-Testbench-V1" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="width: 100%; font-size: 0.78rem;">{tb_repo_cta}</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Highlight 3: MAN Energy Solutions -->
           <article class="project-card" data-category="research">
             <a href="{pfx}{lang}/projects/man-energy/" class="card-media" aria-label="{man_title}">
               <img src="{man_card_img}" alt="{man_title}" class="project-card-img" loading="lazy" />
@@ -748,31 +773,6 @@ def generate_homepage(site, trans, projects, certificates, lang):
               </div>
               <div style="margin-top: 1.25rem;">
                 <a href="{pfx}{lang}/projects/man-energy/" class="btn btn-secondary btn-sm" style="width: 100%;">{man_cta} →</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Highlight 3: Plottu -->
-          <article class="project-card" data-category="personal">
-            <a href="{pfx}{lang}/projects/plottu/" class="card-media" aria-label="{plottu_title}">
-              {concept_badge_plottu}
-              <img src="{plottu_card_img}" alt="{plottu_title}" class="project-card-img" loading="lazy" />
-            </a>
-            <div class="card-body">
-              <div class="card-meta">
-                <span class="card-category">{plottu_cat}</span>
-                <span class="project-status-badge">{plottu_status}</span>
-              </div>
-              <h3 class="card-title"><a href="{pfx}{lang}/projects/plottu/">{plottu_title}</a></h3>
-              <p class="card-desc">{plottu_desc}</p>
-              <div class="card-tags">
-                <span class="tag-pill">ESP32</span>
-                <span class="tag-pill">FluidNC</span>
-                <span class="tag-pill">H-Gantry</span>
-                <span class="tag-pill">Wireless G-Code</span>
-              </div>
-              <div style="margin-top: 1.25rem;">
-                <a href="{pfx}{lang}/projects/plottu/" class="btn btn-secondary btn-sm" style="width: 100%;">{plottu_cta} →</a>
               </div>
             </div>
           </article>
