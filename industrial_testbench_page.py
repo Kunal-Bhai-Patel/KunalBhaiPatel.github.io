@@ -156,7 +156,7 @@ def generate_industrial_testbench_detail(site, trans, project, lang, render_html
 
     # Repo CTA state (strictly configurable, never fabricated)
     if repo_url:
-        repo_cta_html = f'<a href="{repo_url}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">{_loc(lang, "View Prepared GitHub Repository ↗", "GitHub-Repository öffnen ↗")}</a>'
+        repo_cta_html = f'<a href="{repo_url}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">{_loc(lang, "Open GitHub Repository ↗", "GitHub-Repository öffnen ↗")}</a>'
     else:
         repo_cta_html = f'<span class="btn btn-outline btn-sm btn-disabled" title="{_loc(lang, "Configurable repository link pending public release URL", "Konfigurierbarer Link bis zur Veröffentlichung hinterlegt")}">📦 {_loc(lang, "Source Package Prepared (GitHub URL Pending)", "Quellcode-Paket vorbereitet (GitHub-Link ausstehend)")}</span>'
 
